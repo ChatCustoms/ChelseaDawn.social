@@ -27,6 +27,7 @@ export const iconPath = (p: Platform) => icons[p];
 
 /** Friendly store names for the "on Etsy" label on product cards. */
 export const storeNames = {
+  download: '', // her own PDFs: no store label
   etsy: 'Etsy',
   stan: 'Stan',
   gumroad: 'Gumroad',

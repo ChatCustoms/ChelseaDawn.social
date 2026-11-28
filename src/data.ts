@@ -46,7 +46,7 @@ export type Social = {
 
 export const socials: Social[] = [
   { platform: 'tiktok', label: 'TikTok', handle: '@chelsea_dawn_89', url: 'https://www.tiktok.com/@chelsea_dawn_89', featured: true },
-  { platform: 'facebook', label: 'Facebook', handle: 'Chelsea Dawn', url: 'https://www.facebook.com/share/1K1QDDeUzW/', featured: true },
+  { platform: 'facebook', label: 'Facebook', handle: 'Chelsea Dawn', url: 'https://www.facebook.com/profile.php?id=61593478574372', featured: true },
 
   // Not on the page yet. Fill in and remove the `//` to turn one on.
   // { platform: 'instagram', label: 'Instagram', handle: '@TODO', url: 'https://instagram.com/TODO', featured: true },
@@ -54,24 +54,32 @@ export const socials: Social[] = [
   // { platform: 'pinterest', label: 'Pinterest', handle: '@TODO', url: 'https://pinterest.com/TODO' },
 ];
 
-// ── Digital products ────────────────────────────────────────
-// `store` sets the little "on Etsy" label. `badge` is optional.
-// `image` is a filename in src/assets/products/; leave '' for a placeholder.
+// ── Free downloads (digital products) ───────────────────────
+// The whole section is HIDDEN while this list is empty.
+//
+// To add a free PDF:
+//   1. Put the PDF in   public/downloads/   (e.g. public/downloads/beach-planner.pdf)
+//   2. Put a square cover image in   src/assets/products/   (optional)
+//   3. Add an entry below, e.g.
+//      { name: 'Beach Day Planner', price: 'Free', url: '/downloads/beach-planner.pdf',
+//        store: 'download', image: 'beach-planner.jpg', badge: 'new' },
+//
+// `store: 'download'` makes the tile download the file and show "PDF".
+// For something sold elsewhere, use the full store URL and 'etsy', 'stan', etc.
+export const productsHeading = 'Free downloads';
+
 export type Product = {
   name: string;
-  price: string; // free text: "$12", "Free", "$9–$15"
-  url: string; // the page where it's actually sold
-  store: 'etsy' | 'stan' | 'gumroad' | 'shopify' | 'other';
-  image?: string;
+  price: string; // free text: "Free", "$12", "$9–$15"
+  url: string; // '/downloads/file.pdf' for her own PDFs, or a full store URL
+  store: 'download' | 'etsy' | 'stan' | 'gumroad' | 'shopify' | 'other';
+  image?: string; // filename in src/assets/products/; leave out for a seashell placeholder
   imageAlt?: string; // describe the image; defaults to the product name
   badge?: 'new' | 'featured';
 };
 
 export const products: Product[] = [
-  { name: 'Product One', price: '$TODO', url: 'https://TODO', store: 'etsy', badge: 'new' },
-  { name: 'Product Two', price: '$TODO', url: 'https://TODO', store: 'stan' },
-  { name: 'Product Three', price: '$TODO', url: 'https://TODO', store: 'gumroad' },
-  { name: 'Product Four', price: 'Free', url: 'https://TODO', store: 'other' },
+  // TODO: add her PDFs here (see the example above)
 ];
 
 // ── Contact ("Say hello" section) ──────────────────────────

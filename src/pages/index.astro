@@ -9,7 +9,7 @@ import LinkButton from '../components/LinkButton.astro';
 import ProductCard from '../components/ProductCard.astro';
 import Beach from '../components/Beach.astro';
 import Contact from '../components/Contact.astro';
-import { site, socials, products, shopAllUrl } from '../data';
+import { site, socials, products, productsHeading, shopAllUrl } from '../data';
 
 const featured = socials.filter((s) => s.featured);
 
@@ -80,17 +80,22 @@ const sparkles = [
         )
       }
 
-      <section aria-labelledby="shop">
-        <h2 id="shop">Shop my digital goodies</h2>
-        <div class="grid">
-          {products.map((p) => <ProductCard product={p} />)}
-        </div>
-        {shopAllUrl && (
-          <a class="shop-all tap" href={shopAllUrl} target="_blank" rel="noopener">
-            See all products <span aria-hidden="true">→</span>
-          </a>
-        )}
-      </section>
+      {
+        /* Hidden automatically while the products list in data.ts is empty */
+        products.length > 0 && (
+          <section aria-labelledby="shop">
+            <h2 id="shop">{productsHeading}</h2>
+            <div class="grid">
+              {products.map((p) => <ProductCard product={p} />)}
+            </div>
+            {shopAllUrl && (
+              <a class="shop-all tap" href={shopAllUrl} target="_blank" rel="noopener">
+                See all <span aria-hidden="true">→</span>
+              </a>
+            )}
+          </section>
+        )
+      }
 
       <Contact />
     </main>

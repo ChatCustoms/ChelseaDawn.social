@@ -6,9 +6,11 @@ output is plain HTML + CSS with **no JavaScript** shipped to visitors.
 ## Updating the site
 Edit **`src/data.ts`**. That's it. It holds the profile, socials and products.
 
-- **Add a product:** copy a block in `products`, edit it, and drop its image in
-  `src/assets/products/` (put only the filename in `image`). Square images
-  look best; they are resized and converted to WebP automatically.
+- **Add a free PDF:** put the PDF in `public/downloads/`, an optional square
+  cover image in `src/assets/products/`, then add one entry to `products` in
+  `src/data.ts` (there's a copy-paste example right above the list). The
+  "Free downloads" section appears automatically once the list has an entry.
+  Keep each PDF under 25 MB (Cloudflare Pages' per-file limit).
 - **Add a social:** copy a line in `socials`. `featured: true` also gives it a
   big button under "Follow along".
 - **Profile photo:** put it in `src/assets/profile/` and set `profile.photo`.
