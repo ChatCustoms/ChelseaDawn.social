@@ -1,0 +1,14 @@
+---
+// A single 24×24 social icon. Decorative: the surrounding link carries the label.
+import { iconPath, type Platform } from '../lib/icons';
+
+interface Props {
+  platform: Platform;
+  size?: number;
+}
+const { platform, size = 20 } = Astro.props;
+---
+
+<svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true" focusable="false">
+  <path d={iconPath(platform)} />
+</svg>

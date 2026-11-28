@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chelsea Dawn</title>
+<meta name="description" content="All of Chelsea Dawn's socials and digital products in one place.">
+<meta property="og:title" content="Chelsea Dawn">
+<meta property="og:description" content="Find me everywhere + shop my digital products.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #3a2a35;
+    --ink-soft: #6e5a66;
+    --card: rgba(255, 255, 255, 0.72);
+    --card-hover: rgba(255, 255, 255, 0.92);
+    --accent: #d9667a;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    font-family: "Inter", system-ui, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(170deg, #ffd9b8 0%, #ffc2c7 38%, #e7c3e6 72%, #c9c6f0 100%);
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    padding: 48px 18px 32px;
+  }
+  main { width: 100%; max-width: 480px; }
+
+  /* Header */
+  .profile { text-align: center; margin-bottom: 28px; }
+  .avatar {
+    width: 108px; height: 108px; border-radius: 50%;
+    margin: 0 auto 16px;
+    background: linear-gradient(135deg, #fff3e6, #ffd0d6);
+    border: 4px solid rgba(255,255,255,0.9);
+    box-shadow: 0 8px 24px rgba(120, 60, 90, 0.18);
+    display: grid; place-items: center;
+    font-family: "Fraunces", serif; font-size: 2.2rem; color: var(--accent);
+    overflow: hidden;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  h1 { font-family: "Fraunces", serif; font-weight: 700; font-size: 2rem; letter-spacing: -0.01em; }
+  .tagline { color: var(--ink-soft); margin-top: 6px; font-size: 0.98rem; line-height: 1.5; }
+
+  /* Social row */
+  .socials { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .socials a {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--card); color: var(--ink);
+    text-decoration: none; font-weight: 600; font-size: 0.78rem;
+    transition: transform .15s, background .15s;
+  }
+  .socials a:hover { transform: translateY(-2px); background: var(--card-hover); }
+
+  /* Section labels */
+  h2 {
+    font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--ink-soft); font-weight: 600;
+    margin: 30px 4px 12px;
+  }
+
+  /* Link buttons */
+  .links { display: flex; flex-direction: column; gap: 12px; }
+  .link {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 17px 20px; border-radius: var(--radius);
+    background: var(--card); backdrop-filter: blur(8px);
+    color: var(--ink); text-decoration: none; font-weight: 500;
+    box-shadow: 0 2px 10px rgba(120, 60, 90, 0.08);
+    transition: transform .15s, background .15s, box-shadow .15s;
+  }
+  .link:hover { transform: translateY(-2px); background: var(--card-hover); box-shadow: 0 6px 18px rgba(120,60,90,0.14); }
+  .link small { display: block; color: var(--ink-soft); font-weight: 400; font-size: 0.82rem; margin-top: 2px; }
+  .link .arrow { color: var(--accent); font-size: 1.1rem; }
+
+  /* Products */
+  .products { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .product {
+    background: var(--card); border-radius: var(--radius); overflow: hidden;
+    text-decoration: none; color: var(--ink);
+    box-shadow: 0 2px 10px rgba(120, 60, 90, 0.08);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .product:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(120,60,90,0.16); }
+  .product .thumb { aspect-ratio: 1 / 1; background: linear-gradient(135deg, #ffe4cf, #f6c6dc); display: grid; place-items: center; font-size: 0.8rem; color: var(--ink-soft); }
+  .product .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .product .info { padding: 12px 14px 14px; }
+  .product .name { font-weight: 600; font-size: 0.93rem; line-height: 1.3; }
+  .product .price { color: var(--accent); font-weight: 600; font-size: 0.88rem; margin-top: 4px; }
+
+  footer { text-align: center; color: var(--ink-soft); font-size: 0.78rem; margin-top: 36px; }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- ===== Profile ===== -->
+  <section class="profile">
+    <!-- Swap the "CD" for: <img src="chelsea.jpg" alt="Chelsea Dawn"> -->
+    <div class="avatar">CD</div>
+    <h1>Chelsea Dawn</h1>
+    <p class="tagline">Short bio line goes here ✨<br>Find me everywhere + shop my digital goods below.</p>
+
+    <!-- Quick-tap social row (short labels; replace # with real URLs) -->
+    <nav class="socials" aria-label="Social accounts">
+      <a href="#" aria-label="Instagram">IG</a>
+      <a href="#" aria-label="TikTok">TT</a>
+      <a href="#" aria-label="YouTube">YT</a>
+      <a href="#" aria-label="Pinterest">PIN</a>
+      <a href="#" aria-label="Facebook">FB</a>
+    </nav>
+  </section>
+
+  <!-- ===== Main links ===== -->
+  <h2>Follow along</h2>
+  <div class="links">
+    <a class="link" href="#" target="_blank" rel="noopener">
+      <span>Instagram<small>@handle</small></span><span class="arrow">→</span>
+    </a>
+    <a class="link" href="#" target="_blank" rel="noopener">
+      <span>TikTok<small>@handle</small></span><span class="arrow">→</span>
+    </a>
+    <a class="link" href="#" target="_blank" rel="noopener">
+      <span>YouTube<small>Latest videos</small></span><span class="arrow">→</span>
+    </a>
+  </div>
+
+  <!-- ===== Digital products ===== -->
+  <h2>Shop digital products</h2>
+  <div class="products">
+    <a class="product" href="#" target="_blank" rel="noopener">
+      <div class="thumb">Product image</div>
+      <div class="info"><div class="name">Product One</div><div class="price">$0</div></div>
+    </a>
+    <a class="product" href="#" target="_blank" rel="noopener">
+      <div class="thumb">Product image</div>
+      <div class="info"><div class="name">Product Two</div><div class="price">$0</div></div>
+    </a>
+    <a class="product" href="#" target="_blank" rel="noopener">
+      <div class="thumb">Product image</div>
+      <div class="info"><div class="name">Product Three</div><div class="price">$0</div></div>
+    </a>
+    <a class="product" href="#" target="_blank" rel="noopener">
+      <div class="thumb">Product image</div>
+      <div class="info"><div class="name">Product Four</div><div class="price">Free</div></div>
+    </a>
+  </div>
+
+  <footer>© <span id="yr"></span> Chelsea Dawn · chelseadawn.social</footer>
+</main>
+<script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+/* ──────────────────────────────────────────────────────────────
+   Theme: "Sunset Beach"
+   Sunset sky (peach → coral → rose → lavender) fading into a
+   turquoise sea. To retheme, change the variables below.
+   ────────────────────────────────────────────────────────────── */
+:root {
+  /* Text: all checked for ≥ 4.5:1 contrast on the white cards */
+  --ink: #3d2a3a;         /* main text: deep plum */
+  --ink-soft: #6b4f63;    /* secondary text */
+  --rose-text: #b23a62;   /* prices, accents that are TEXT */
+
+  /* Decorative colors (shapes only, never small text) */
+  --coral: #ff8a7a;
+  --blush: #ffb3c1;
+  --lavender: #c9b6ee;
+  --sea: #4cc1c4;
+  --sea-deep: #1f7f8a;    /* footer background (white text passes on it) */
+
+  --card: rgba(255, 255, 255, 0.78);
+  --card-press: rgba(255, 255, 255, 0.95);
+  --shadow: 0 4px 14px rgba(150, 70, 100, 0.12);
+  --radius: 22px;
+
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-body: 'Quicksand Variable', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+  font-weight: 500;
+  color: var(--ink);
+  /* Sunset sky. Background is set on html too so iOS overscroll matches. */
+  background: linear-gradient(180deg, #ffc49b 0%, #ffb4a8 22%, #fdb5c9 48%, #e8bde6 74%, #cfc3f2 100%);
+}
+html { background: #ffc49b; }
+
+main {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 44px 18px 8px;
+  position: relative;
+  z-index: 1;
+  flex: 1;
+}
+
+/* Visible keyboard focus everywhere (taps don't trigger it) */
+a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ── Twinkling sparkles in the sky (decorative) ─────────────── */
+.sky {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.sky svg {
+  position: absolute;
+  fill: #fff;
+  opacity: 0.85;
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(0.55); opacity: 0.35; }
+}
+
+/* ── Profile header ─────────────────────────────────────────── */
+.profile { text-align: center; }
+
+.avatar {
+  width: 116px;
+  height: 116px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  padding: 4px; /* ring thickness */
+  background: conic-gradient(from 200deg, var(--coral), var(--blush), var(--lavender), var(--sea), var(--coral));
+  box-shadow: 0 10px 30px rgba(255, 138, 122, 0.45);
+}
+.avatar > * {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  object-fit: cover;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #fff3e8, #ffd6de);
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  color: var(--rose-text);
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: 2.15rem;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+.tagline {
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* ── Section headings with a little seashell-wave divider ──── */
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 32px 4px 14px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-style: italic;
+}
+h2::after {
+  content: '';
+  flex: 1;
+  height: 8px;
+  /* tiny repeating wave line */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='8'%3E%3Cpath d='M0 4 Q5 0 10 4 T20 4' fill='none' stroke='%23b23a62' stroke-opacity='.45' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x center;
+}
+
+/* Shared press feedback (phones have no hover) */
+.tap {
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.tap:active { transform: scale(0.97); background-color: var(--card-press); }
+@media (hover: hover) {
+  .tap:hover { transform: translateY(-2px); background-color: var(--card-press); }
+}
+
+/* ── Reduced motion: no twinkling, swimming or lifting ─────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

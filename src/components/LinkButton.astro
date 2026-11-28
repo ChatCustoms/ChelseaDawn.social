@@ -1,0 +1,55 @@
+---
+// One big full-width "Follow along" button.
+import Icon from './Icon.astro';
+import type { Social } from '../data';
+
+interface Props {
+  social: Social;
+}
+const { social } = Astro.props;
+---
+
+<a class="link tap" href={social.url} target="_blank" rel="noopener">
+  <span class="bubble"><Icon platform={social.platform} size={20} /></span>
+  <span class="text">
+    {social.label}
+    <small>{social.handle}</small>
+  </span>
+  <span class="arrow" aria-hidden="true">→</span>
+</a>
+
+<style>
+  .link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 64px;
+    padding: 12px 18px 12px 12px;
+    border-radius: var(--radius);
+    background-color: var(--card);
+    box-shadow: var(--shadow);
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.02rem;
+  }
+  .bubble {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: linear-gradient(135deg, var(--coral), #f57aa0);
+  }
+  .text { flex: 1; }
+  small {
+    display: block;
+    margin-top: 1px;
+    color: var(--ink-soft);
+    font-weight: 500;
+    font-size: 0.85rem;
+  }
+  .arrow { color: var(--rose-text); font-size: 1.15rem; }
+</style>

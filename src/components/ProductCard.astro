@@ -1,0 +1,76 @@
+---
+// One product tile. Links out to wherever the product is actually sold.
+import { Image } from 'astro:assets';
+import type { Product } from '../data';
+import { findImage } from '../lib/images';
+import { storeNames } from '../lib/icons';
+
+interface Props {
+  product: Product;
+}
+const { product: p } = Astro.props;
+const img = findImage('products', p.image);
+const store = storeNames[p.store];
+const badgeText = { new: 'New', featured: 'Featured' } as const;
+---
+
+<a class="product tap" href={p.url} target="_blank" rel="noopener">
+  <div class="thumb">
+    {
+      img ? (
+        <Image src={img} alt={p.imageAlt ?? p.name} width={400} height={400} />
+      ) : (
+        /* Placeholder: a little seashell until a real image is added */
+        <svg viewBox="0 0 48 48" width="44" aria-hidden="true">
+          <path d="M24 8c9 0 16 8 16 17 0 6-4 11-9 13h-14c-5-2-9-7-9-13 0-9 7-17 16-17Z" fill="#fff" fill-opacity=".75" />
+          <path d="M24 10v27M17 13l4 24M31 13l-4 24M11 20l8 17M37 20l-8 17" stroke="#f08ba3" stroke-width="1.6" fill="none" stroke-linecap="round" />
+        </svg>
+      )
+    }
+    {p.badge && <span class="badge"><span aria-hidden="true">✦ </span>{badgeText[p.badge]}</span>}
+  </div>
+  <div class="info">
+    <span class="name">{p.name}</span>
+    <span class="price">
+      {p.price}
+      {store && <span class="store">{' '}· on {store}</span>}
+    </span>
+  </div>
+</a>
+
+<style>
+  .product {
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background-color: var(--card);
+    box-shadow: var(--shadow);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .thumb {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(160deg, #ffd9c2, #fbc3d4 55%, #bfe6e6);
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--rose-text);
+    font-size: 0.75rem;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(150, 70, 100, 0.18);
+  }
+  .info { padding: 11px 13px 14px; display: flex; flex-direction: column; gap: 4px; }
+  .name { font-weight: 700; font-size: 0.95rem; line-height: 1.3; }
+  .price { color: var(--rose-text); font-weight: 700; font-size: 0.9rem; }
+  .store { color: var(--ink-soft); font-weight: 500; }
+</style>
