@@ -45,11 +45,13 @@ export type Social = {
 };
 
 export const socials: Social[] = [
-  { platform: 'instagram', label: 'Instagram', handle: '@TODO', url: 'https://instagram.com/TODO', featured: true },
-  { platform: 'tiktok', label: 'TikTok', handle: '@TODO', url: 'https://www.tiktok.com/@TODO', featured: true },
-  { platform: 'youtube', label: 'YouTube', handle: 'Latest videos', url: 'https://youtube.com/@TODO', featured: true },
-  { platform: 'pinterest', label: 'Pinterest', handle: '@TODO', url: 'https://pinterest.com/TODO' },
-  { platform: 'facebook', label: 'Facebook', handle: 'TODO', url: 'https://facebook.com/TODO' },
+  { platform: 'tiktok', label: 'TikTok', handle: '@chelsea_dawn_89', url: 'https://www.tiktok.com/@chelsea_dawn_89', featured: true },
+  { platform: 'facebook', label: 'Facebook', handle: 'Chelsea Dawn', url: 'https://www.facebook.com/share/1K1QDDeUzW/', featured: true },
+
+  // Not on the page yet. Fill in and remove the `//` to turn one on.
+  // { platform: 'instagram', label: 'Instagram', handle: '@TODO', url: 'https://instagram.com/TODO', featured: true },
+  // { platform: 'youtube', label: 'YouTube', handle: 'Latest videos', url: 'https://youtube.com/@TODO', featured: true },
+  // { platform: 'pinterest', label: 'Pinterest', handle: '@TODO', url: 'https://pinterest.com/TODO' },
 ];
 
 // ── Digital products ────────────────────────────────────────
