@@ -41,4 +41,51 @@ npm run images   # regenerate the link-preview image + icons (needs Google Chrom
 | `src/lib/icons.ts` | Social icons + store names |
 | `reference/original-draft.html` | The first hand-written draft, kept for reference |
 
-Deploy + DNS instructions: coming in step 5.
+## Deploying (free: Cloudflare Pages)
+The code lives at https://github.com/ChatCustoms/ChelseaDawn.social.
+Once set up, **every push to `main` redeploys the site automatically** (~1 min).
+
+### One-time setup
+**1. Create the Pages project**
+1. Sign up (free, no card) at https://dash.cloudflare.com.
+2. **Workers & Pages → Create → Pages → Connect to Git.** If you only see
+   Workers options, look for the "Looking to deploy Pages?" link.
+3. Authorize GitHub, then pick **ChatCustoms/ChelseaDawn.social**.
+4. Build settings:
+   - Framework preset: **Astro**
+   - Build command: `npm run build`
+   - Build output directory: `dist`
+   - (Node version comes from the `.node-version` file, no setting needed.)
+5. **Save and Deploy.** You'll get a test URL like `chelseadawn-social.pages.dev`.
+
+**2. Move DNS to Cloudflare** (the domain stays registered and renewed at Porkbun)
+1. In Cloudflare: **Add a domain** → `chelseadawn.social` → choose the **Free** plan.
+   It imports existing DNS records. Cloudflare then shows **two nameservers**
+   (like `xxx.ns.cloudflare.com`).
+2. In Porkbun: **Domain Management → chelseadawn.social → Details →
+   Authoritative Nameservers → Edit**. Delete the Porkbun ones, paste the two
+   Cloudflare ones, save. If DNSSEC is on at Porkbun, turn it off first.
+3. Wait until Cloudflare shows the domain as **Active** (usually minutes,
+   occasionally up to 24 h). Cloudflare emails you when it's done.
+
+> Using Porkbun email forwarding (e.g. hello@chelseadawn.social)? Before
+> switching, check that Cloudflare imported the MX/TXT records, or set up
+> Cloudflare Email Routing (also free) instead.
+
+**3. Attach the domain to the site**
+1. **Workers & Pages → chelseadawn-social → Custom domains → Set up a custom domain**
+   → `chelseadawn.social` → activate. Repeat for `www.chelseadawn.social`.
+2. HTTPS certificates are issued automatically within a few minutes.
+
+**4. Turn on free analytics**
+**Workers & Pages → chelseadawn-social → Metrics → Web Analytics → Enable.**
+It's cookieless, so no cookie banner is needed.
+
+### Updating after setup
+Edit `src/data.ts` (or anything else), then:
+```sh
+git add -A
+git commit -m "Add new product"
+git push
+```
+You can also edit `src/data.ts` right on github.com (pencil icon → Commit). It redeploys either way.
