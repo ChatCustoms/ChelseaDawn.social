@@ -34,23 +34,21 @@ export const profile = {
 // ── Socials ─────────────────────────────────────────────────
 // `platform` picks the icon: instagram | tiktok | youtube | pinterest |
 //   facebook | threads | x | website | email
-// `featured: true` → also gets a big "Follow along" button.
-//   Everything appears in the small icon row under her name.
+// Each one becomes a big button under "Follow along".
 export type Social = {
   platform: Platform;
   label: string; // shown on the big button, e.g. "Instagram"
   handle: string; // small text under the label, e.g. "@chelseadawn"
   url: string;
-  featured?: boolean;
 };
 
 export const socials: Social[] = [
-  { platform: 'tiktok', label: 'TikTok', handle: '@chelsea_dawn_89', url: 'https://www.tiktok.com/@chelsea_dawn_89', featured: true },
-  { platform: 'facebook', label: 'Facebook', handle: 'Chelsea Dawn', url: 'https://www.facebook.com/profile.php?id=61593478574372', featured: true },
+  { platform: 'tiktok', label: 'TikTok', handle: '@chelsea_dawn_89', url: 'https://www.tiktok.com/@chelsea_dawn_89' },
+  { platform: 'facebook', label: 'Facebook', handle: 'Chelsea Dawn', url: 'https://www.facebook.com/profile.php?id=61593478574372' },
 
   // Not on the page yet. Fill in and remove the `//` to turn one on.
-  // { platform: 'instagram', label: 'Instagram', handle: '@TODO', url: 'https://instagram.com/TODO', featured: true },
-  // { platform: 'youtube', label: 'YouTube', handle: 'Latest videos', url: 'https://youtube.com/@TODO', featured: true },
+  // { platform: 'instagram', label: 'Instagram', handle: '@TODO', url: 'https://instagram.com/TODO' },
+  // { platform: 'youtube', label: 'YouTube', handle: 'Latest videos', url: 'https://youtube.com/@TODO' },
   // { platform: 'pinterest', label: 'Pinterest', handle: '@TODO', url: 'https://pinterest.com/TODO' },
 ];
 
@@ -82,12 +80,12 @@ export const products: Product[] = [
   // TODO: add her PDFs here (see the example above)
 ];
 
-// ── Contact ("Say hello" section) ──────────────────────────
+// ── Contact (shown right under her name at the top) ─────────
 // Set email to '' or mailingAddress to [] to hide either one.
 export const contact = {
   email: 'chelsea.d.chatham@gmail.com',
-  // One line per array item, exactly as it should appear.
-  mailingAddress: ['Chelsea Dawn', 'P.O. Box 243', 'Plymouth, FL 32768'],
+  // Shown on one line, joined with commas.
+  mailingAddress: ['P.O. Box 243', 'Plymouth, FL 32768'],
 };
 
 // Optional "See all products" link under the grid ('' to hide).

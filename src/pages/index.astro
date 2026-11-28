@@ -8,10 +8,7 @@ import Profile from '../components/Profile.astro';
 import LinkButton from '../components/LinkButton.astro';
 import ProductCard from '../components/ProductCard.astro';
 import Beach from '../components/Beach.astro';
-import Contact from '../components/Contact.astro';
 import { site, socials, products, productsHeading, shopAllUrl } from '../data';
-
-const featured = socials.filter((s) => s.featured);
 
 // Previews need a full URL, not a relative path.
 const ogImage = new URL('/og-image.png', site.url).href;
@@ -70,11 +67,11 @@ const sparkles = [
       <Profile />
 
       {
-        featured.length > 0 && (
+        socials.length > 0 && (
           <section aria-labelledby="follow">
             <h2 id="follow">Follow along</h2>
             <div class="stack">
-              {featured.map((s) => <LinkButton social={s} />)}
+              {socials.map((s) => <LinkButton social={s} />)}
             </div>
           </section>
         )
@@ -97,7 +94,6 @@ const sparkles = [
         )
       }
 
-      <Contact />
     </main>
 
     <Beach />

@@ -1,11 +1,13 @@
 ---
-// Photo (or initials), name, bio, and the quick-tap row of social icons.
+// Photo (or initials), name, bio, and her email + P.O. box right underneath
+// so they're visible as soon as the page opens.
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import { profile, socials } from '../data';
+import { profile, contact } from '../data';
 import { findImage } from '../lib/images';
 
 const photo = findImage('profile', profile.photo);
+const { email, mailingAddress } = contact;
 ---
 
 <header class="profile">
@@ -22,38 +24,85 @@ const photo = findImage('profile', profile.photo);
   <h1>{profile.name}</h1>
   <p class="tagline">{profile.tagline}</p>
 
-  <nav class="socials" aria-label="Social accounts">
-    <ul>
-      {
-        socials.map((s) => (
+  {
+    (email || mailingAddress.length > 0) && (
+      <ul class="contact" aria-label="Contact">
+        {email && (
           <li>
-            <a class="tap" href={s.url} target="_blank" rel="noopener" aria-label={s.label}>
-              <Icon platform={s.platform} />
+            {/* Tap to open the mail app */}
+            <a class="pill tap" href={`mailto:${email}`}>
+              <span class="bubble"><Icon platform="email" size={18} /></span>
+              <span class="sr-only">Email: </span>
+              {email}
             </a>
           </li>
-        ))
-      }
-    </ul>
-  </nav>
+        )}
+        {mailingAddress.length > 0 && (
+          <li>
+            <div class="pill">
+              <span class="bubble">
+                {/* mailbox with a heart */}
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path d="M7 5h10a5 5 0 0 1 5 5v8a1 1 0 0 1-1 1h-8v3h-2v-3H3a1 1 0 0 1-1-1v-8a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v7h6v-7a3 3 0 0 0-3-3Zm4.2 0c.5.8.8 1.9.8 3v7h8v-7a3 3 0 0 0-3-3h-5.8Z" />
+                  <path d="M7 15.2 4.9 13a1.3 1.3 0 0 1 2.1-1.5 1.3 1.3 0 0 1 2.1 1.5Z" />
+                </svg>
+              </span>
+              <address>
+                <span class="sr-only">Mailing address: </span>
+                {mailingAddress.join(', ')}
+              </address>
+            </div>
+          </li>
+        )}
+      </ul>
+    )
+  }
 </header>
 
 <style>
-  .socials ul {
+  .contact {
     list-style: none;
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
     gap: 10px;
     margin-top: 18px;
   }
-  .socials a {
-    width: 48px; /* comfortably above the 44px minimum tap target */
-    height: 48px;
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px; /* comfortable tap target */
+    max-width: 100%;
+    padding: 6px 18px 6px 6px;
+    border-radius: 999px;
+    background-color: var(--card);
+    box-shadow: var(--shadow);
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-align: left;
+    overflow-wrap: anywhere; /* long emails never overflow on small phones */
+  }
+  .bubble {
+    flex: none;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     display: grid;
     place-items: center;
-    background-color: var(--card);
-    color: var(--ink);
-    box-shadow: var(--shadow);
+    color: #fff;
+    background: linear-gradient(135deg, var(--sea), #2a9fa8);
+  }
+  address { font-style: normal; }
+  /* Text for screen readers only */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 </style>
