@@ -74,5 +74,13 @@ export const products: Product[] = [
   { name: 'Product Four', price: 'Free', url: 'https://TODO', store: 'other' },
 ];
 
+// ── Contact ("Say hello" section) ──────────────────────────
+// Set email to '' or mailingAddress to [] to hide either one.
+export const contact = {
+  email: 'chelsea.d.chatham@gmail.com',
+  // One line per array item, exactly as it should appear.
+  mailingAddress: ['Chelsea Dawn', 'P.O. Box 243', 'Plymouth, FL 32768'],
+};
+
 // Optional "See all products" link under the grid ('' to hide).
 export const shopAllUrl = ''; // TODO: her storefront URL

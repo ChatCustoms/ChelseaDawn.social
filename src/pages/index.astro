@@ -8,6 +8,7 @@ import Profile from '../components/Profile.astro';
 import LinkButton from '../components/LinkButton.astro';
 import ProductCard from '../components/ProductCard.astro';
 import Beach from '../components/Beach.astro';
+import Contact from '../components/Contact.astro';
 import { site, socials, products, shopAllUrl } from '../data';
 
 const featured = socials.filter((s) => s.featured);
@@ -90,6 +91,8 @@ const sparkles = [
           </a>
         )}
       </section>
+
+      <Contact />
     </main>
 
     <Beach />
