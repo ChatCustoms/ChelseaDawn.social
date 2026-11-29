@@ -75,12 +75,17 @@ Once set up, **every push to `main` redeploys the site automatically** (~1 min).
 > Cloudflare Email Routing (also free) instead.
 
 **3. Attach the domain to the site**
-1. **Workers & Pages → chelseadawn-social → Custom domains → Set up a custom domain**
-   → `chelseadawn.social` → activate. Repeat for `www.chelseadawn.social`.
-2. HTTPS certificates are issued automatically within a few minutes.
+The project was created as a **Worker** (`wrangler.jsonc` tells it to serve `dist/`).
+1. First, in **Domains → chelseadawn.social → DNS → Records**, delete any
+   A / AAAA / CNAME records named `chelseadawn.social` or `www` that Cloudflare
+   copied from Porkbun. (Porkbun's own DNS page no longer matters once the
+   nameservers point to Cloudflare.) Keep MX/TXT records (email).
+2. **Workers & Pages → chelseadawn-social → Domains → Add Domain** →
+   leave subdomain empty (root) → Add domain. Repeat with subdomain `www`.
+3. HTTPS certificates are issued automatically within a few minutes.
 
 **4. Turn on free analytics**
-**Workers & Pages → chelseadawn-social → Metrics → Web Analytics → Enable.**
+**Domains → chelseadawn.social → Web Analytics → Enable** (or *Analytics & Logs → Web Analytics* in the sidebar).
 It's cookieless, so no cookie banner is needed.
 
 ### Updating after setup
