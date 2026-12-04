@@ -95,6 +95,9 @@ const pdf = (slug: string, name: string, extra: Partial<Product> = {}): Product 
 export const products: Product[] = [
   pdf('resort-christmas-pin-tracker', 'Resort Christmas Pin Tracker'),
   pdf('winter-gnomes-pin-tracker', 'Winter Gnomes Pin Tracker'),
+  pdf('zootopia-better-zoogether-pin-tracker', 'Zootopia Better Zoogether Pin Tracker', { badge: 'new' }),
+  pdf('toy-story-5-pin-tracker', 'Toy Story 5 Mystery Pin Tracker', { badge: 'new' }),
+  pdf('als-toy-barn-easter-pin-tracker', "Al's Toy Barn Easter Pin Tracker", { badge: 'new' }),
   pdf('cruise-life-2026-pin-tracker', 'Cruise Life 2026 Mystery Pin Tracker'),
   pdf('cruise-porthole-pin-tracker', 'Cruise Porthole Pin Tracker'),
   pdf('cruise-towels-pin-tracker', 'Cruise Towels Pin Tracker'),
