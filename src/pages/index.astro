@@ -8,7 +8,7 @@ import Profile from '../components/Profile.astro';
 import LinkButton from '../components/LinkButton.astro';
 import ProductCard from '../components/ProductCard.astro';
 import Beach from '../components/Beach.astro';
-import { site, socials, products, productsHeading, shopAllUrl } from '../data';
+import { site, socials, products, productsHeading, productsNote, shopAllUrl } from '../data';
 
 // Previews need a full URL, not a relative path.
 const ogImage = new URL('/og-image.png', site.url).href;
@@ -85,6 +85,7 @@ const sparkles = [
             <div class="grid">
               {products.map((p) => <ProductCard product={p} />)}
             </div>
+            {productsNote && <p class="note">{productsNote}</p>}
             {shopAllUrl && (
               <a class="shop-all tap" href={shopAllUrl} target="_blank" rel="noopener">
                 See all <span aria-hidden="true">→</span>
@@ -103,6 +104,13 @@ const sparkles = [
 <style>
   .stack { display: flex; flex-direction: column; gap: 12px; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .note {
+    margin: 14px 8px 0;
+    text-align: center;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
   .shop-all {
     display: block;
     margin-top: 14px;

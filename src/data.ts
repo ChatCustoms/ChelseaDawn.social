@@ -64,7 +64,10 @@ export const socials: Social[] = [
 //
 // `store: 'download'` makes the tile download the file and show "PDF".
 // For something sold elsewhere, use the full store URL and 'etsy', 'stan', etc.
-export const productsHeading = 'Free downloads';
+export const productsHeading = 'Free pin trackers';
+// Small print under the grid ('' to hide). Matches the note on her PDFs.
+export const productsNote =
+  'Unofficial fan-made pin collection trackers, free for personal use. Not affiliated with or endorsed by Disney.';
 
 export type Product = {
   name: string;
@@ -76,8 +79,28 @@ export type Product = {
   badge?: 'new' | 'featured';
 };
 
+// Shortcut so each entry below stays on a few lines.
+const pdf = (slug: string, name: string, extra: Partial<Product> = {}): Product => ({
+  name,
+  price: 'Free',
+  url: `/downloads/${slug}.pdf`,
+  store: 'download',
+  image: `${slug}.jpg`,
+  imageAlt: `Preview of the ${name}`,
+  ...extra,
+});
+
+// Each line = one tile. File: public/downloads/<slug>.pdf, cover: src/assets/products/<slug>.jpg
+// Add a badge like this: pdf('slug', 'Name', { badge: 'new' })
 export const products: Product[] = [
-  // TODO: add her PDFs here (see the example above)
+  pdf('resort-christmas-pin-tracker', 'Resort Christmas Pin Tracker'),
+  pdf('winter-gnomes-pin-tracker', 'Winter Gnomes Pin Tracker'),
+  pdf('cruise-life-2026-pin-tracker', 'Cruise Life 2026 Mystery Pin Tracker'),
+  pdf('cruise-porthole-pin-tracker', 'Cruise Porthole Pin Tracker'),
+  pdf('cruise-towels-pin-tracker', 'Cruise Towels Pin Tracker'),
+  pdf('skyliner-pin-tracker', 'Skyliner Pin Tracker'),
+  pdf('zootopia-police-pin-tracker', 'Zootopia Police Station Pin Tracker'),
+  pdf('may-the-4th-2026-pin-tracker', 'May the 4th 2026 Pin Tracker'),
 ];
 
 // ── Contact (shown right under her name at the top) ─────────
