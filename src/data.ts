@@ -67,7 +67,7 @@ export const socials: Social[] = [
 export const productsHeading = 'Free pin trackers';
 // Small print under the grid ('' to hide). Matches the note on her PDFs.
 export const productsNote =
-  'Unofficial fan-made pin collection trackers, free for personal use. Not affiliated with or endorsed by Disney.';
+  'Unofficial fan-made pin collection trackers, free for personal use. Not affiliated with or endorsed by Disney or Lucasfilm.';
 
 export type Product = {
   name: string;
@@ -93,9 +93,9 @@ const pdf = (slug: string, name: string, extra: Partial<Product> = {}): Product 
 // Each line = one tile. File: public/downloads/<slug>.pdf, cover: src/assets/products/<slug>.jpg
 // Add a badge like this: pdf('slug', 'Name', { badge: 'new' })
 export const products: Product[] = [
+  pdf('disney-2027-pin-tracker', 'Disney 2027 Mystery Pin Tracker', { badge: 'new' }),
   pdf('resort-christmas-pin-tracker', 'Resort Christmas Pin Tracker'),
   pdf('winter-gnomes-pin-tracker', 'Winter Gnomes Pin Tracker'),
-  pdf('disney-2027-pin-tracker', 'Disney 2027 Mystery Pin Tracker', { badge: 'new' }),
   pdf('wdw-55th-anniversary-pin-tracker', 'Walt Disney World 55th Anniversary Pin Tracker', { badge: 'new' }),
   pdf('star-wars-droid-pin-tracker', 'Star Wars Droid Mystery Pin Tracker', { badge: 'new' }),
   pdf('star-wars-light-vs-dark-pin-tracker', 'Star Wars Light vs Dark Side Pin Tracker', { badge: 'new' }),
