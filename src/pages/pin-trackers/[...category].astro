@@ -1,0 +1,97 @@
+---
+// Pin trackers. This one file builds a page per filter:
+//   /pin-trackers/             all trackers
+//   /pin-trackers/star-wars/   just that category (and so on)
+// Filters are plain links, so they work without JavaScript and can be shared.
+import Page from '../../layouts/Page.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import Art from '../../components/Art.astro';
+import { categories, products, productsNote, trackersIntro } from '../../data';
+
+export function getStaticPaths() {
+  return [undefined, ...categories.map((c) => c.id)].map((category) => ({ params: { category } }));
+}
+const current = categories.find((c) => c.id === Astro.params.category);
+const shown = current ? products.filter((p) => p.categories.includes(current.id)) : products;
+
+const filters = [
+  { label: 'All Trackers', icon: 'star', href: '/pin-trackers/', active: !current },
+  // a filter with nothing in it is left out
+  ...categories
+    .filter((c) => products.some((p) => p.categories.includes(c.id)))
+    .map((c) => ({ label: c.label, icon: c.icon, href: `/pin-trackers/${c.id}/`, active: c === current })),
+];
+const title = current ? `${current.label} Pin Trackers` : 'Free Pin Trackers';
+---
+
+<Page title={title} description={`Free printable ${current ? `${current.label} ` : ''}pin trackers for collectors, made by Chelsea Dawn.`}>
+  <h1 class="page-title">{title}</h1>
+  <p class="intro">{trackersIntro}<span aria-hidden="true"> ✨</span></p>
+
+  {/* #filters keeps the buttons in place on screen when switching */}
+  <nav id="filters" class="filters" aria-label="Filter trackers by type">
+    {filters.map((f) => (
+      <a class="tap" href={`${f.href}#filters`} aria-current={f.active ? 'page' : undefined}>
+        <Art name={f.icon} size={20} /> {f.label}
+      </a>
+    ))}
+  </nav>
+
+  <ul class="grid">
+    {shown.map((p) => <ProductCard product={p} />)}
+  </ul>
+
+  <p class="more">More Trackers Added Often!</p>
+  <p class="note">{productsNote}</p>
+</Page>
+
+<style>
+  .intro { max-width: 24em; margin: 6px auto 0; text-wrap: balance; text-align: center; font-size: 1.08rem; line-height: 1.35; font-weight: 600; }
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    max-width: 1000px;
+    margin: 20px auto 0;
+    scroll-margin-top: 12px;
+  }
+  .filters a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 46px;
+    padding: 4px 6px;
+    border: 1.5px solid var(--rose);
+    border-radius: 999px;
+    background: #fff8f5;
+    color: var(--navy);
+    font-family: var(--font-serif);
+    font-weight: 650;
+    font-size: 0.8rem;
+    line-height: 1.1;
+    text-decoration: none;
+  }
+  .filters :global(svg) { flex: none; color: var(--rose); }
+  .filters a[aria-current] { background: var(--rose); color: #fff; }
+  .filters a[aria-current] :global(svg) { color: #fff; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 1000px; margin: 18px auto 0; list-style: none; }
+  .more {
+    width: fit-content;
+    margin: 26px auto 0;
+    padding: 8px 30px;
+    border-radius: 999px;
+    background: radial-gradient(closest-side, #fbbfd8, rgba(251, 191, 216, 0.55) 75%, transparent);
+    font-family: var(--font-script);
+    font-size: clamp(1.5rem, 6.5vw, 2.3rem);
+    text-align: center;
+  }
+  .note { max-width: 560px; margin: 12px auto 0; text-align: center; font-size: 0.82rem; line-height: 1.45; }
+
+  @media (min-width: 700px) {
+    .filters { grid-template-columns: repeat(6, 1fr); }
+    .filters a { font-size: 0.92rem; }
+    .grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  }
+</style>

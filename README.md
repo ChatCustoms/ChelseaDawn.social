@@ -3,18 +3,25 @@
 Chelsea Dawn's link-in-bio page. Built with [Astro](https://astro.build): the
 output is plain HTML + CSS with **no JavaScript** shipped to visitors.
 
-## Updating the site
-Edit **`src/data.ts`**. That's it. It holds the profile, socials and products.
+## Pages
+| Address | What |
+|---|---|
+| `/` | Logo, tagline and the big menu buttons |
+| `/pin-trackers/` | All trackers, with filter buttons |
+| `/pin-trackers/star-wars/` (also `parks`, `cruise`, `holiday`, `mystery`) | One type only, handy for sharing |
+| `/about/`, `/travel/`, `/contact/` | Short text pages |
 
-- **Add a free PDF:** put the PDF in `public/downloads/`, an optional square
-  cover image in `src/assets/products/`, then add one entry to `products` in
-  `src/data.ts` (there's a copy-paste example right above the list). The
-  "Free downloads" section appears automatically once the list has an entry.
-  Keep each PDF under 25 MB (Cloudflare Pages' per-file limit).
-- **Add a social:** copy a line in `socials`. `featured: true` also gives it a
-  big button under "Follow along".
-- **Profile photo:** put it in `src/assets/profile/` and set `profile.photo`.
-- Search for `TODO` to find every placeholder still waiting for real info.
+## Updating the site
+Edit **`src/data.ts`**. It holds all the words, links and trackers.
+
+- **Add a pin tracker:** put the PDF in `public/downloads/`, a picture of its
+  first page in `src/assets/products/`, then add one line to `products`. The
+  steps are written right above the list. Keep each PDF under 25 MB.
+- **Change which filters show a tracker:** edit the list in square brackets on
+  its line, e.g. `['parks', 'mystery']`.
+- **Add a filter:** add a line to `categories`. Icons are in `src/components/Art.astro`.
+- **About Me text / Travel posts:** edit `profile.about` and `travel.posts`.
+- **Add a social:** copy a line in `socials`.
 
 ## Run locally
 ```sh
@@ -28,7 +35,6 @@ npm run images   # regenerate the link-preview image + icons (needs Google Chrom
 ## Link previews & icons
 - `public/og-image.png`: the 1200×630 card shown when the link is shared.
   Its design lives in `scripts/og/og.html`. Edit that, then `npm run images`.
-  Re-run it whenever her profile photo changes.
 - `public/favicon.svg`: the turtle tab icon. The PNG icons are generated from it.
 - After deploying, check how previews look at https://www.opengraph.xyz.
   Facebook/Instagram cache previews, so use
@@ -39,8 +45,11 @@ npm run images   # regenerate the link-preview image + icons (needs Google Chrom
 |---|---|
 | `src/data.ts` | All content (the file you edit) |
 | `src/styles/global.css` | Colors, fonts, theme variables |
-| `src/components/` | Profile header, link buttons, product cards, beach footer |
-| `src/lib/icons.ts` | Social icons + store names |
+| `src/layouts/Page.astro` | Shared frame: flowers, logo, menu, footer |
+| `src/pages/` | One file per page |
+| `src/components/` | Menu buttons, tracker cards, drawn icons |
+| `src/assets/art/` | Logo, sky, flowers and sunset, from Chelsea's mockups |
+| `src/lib/icons.ts` | Social icons |
 | `reference/original-draft.html` | The first hand-written draft, kept for reference |
 
 ## Deploying (free: Cloudflare Pages)

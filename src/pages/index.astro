@@ -1,125 +1,46 @@
 ---
-// The whole site is this one page. Content comes from src/data.ts.
-import '@fontsource-variable/fraunces';
-import '@fontsource-variable/quicksand';
-import '../styles/global.css';
-
-import Profile from '../components/Profile.astro';
-import LinkButton from '../components/LinkButton.astro';
-import ProductCard from '../components/ProductCard.astro';
-import Beach from '../components/Beach.astro';
-import { site, socials, products, productsHeading, productsNote, shopAllUrl } from '../data';
-
-// Previews need a full URL, not a relative path.
-const ogImage = new URL('/og-image.png', site.url).href;
-
-// Sparkle positions in the sky: [left %, top %, size px, animation delay s]
-const sparkles = [
-  [8, 6, 14, 0], [88, 4, 10, 1.2], [78, 18, 16, 0.6], [14, 30, 10, 2],
-  [92, 42, 12, 1.6], [5, 58, 12, 0.3], [70, 70, 9, 2.4], [24, 82, 11, 1],
-];
+// Home page: logo, tagline and the big menu buttons. Content comes from src/data.ts.
+import Page from '../layouts/Page.astro';
+import MenuButton from '../components/MenuButton.astro';
+import Art from '../components/Art.astro';
+import { profile, socials, products } from '../data';
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>{site.title}</title>
-    <meta name="description" content={site.description} />
-    <link rel="canonical" href={site.url} />
-    <meta name="theme-color" content="#ffc49b" />
+<Page>
+  <p class="tagline">{profile.tagline}<span aria-hidden="true"> ✨</span></p>
 
-    <!-- Icons (regenerate PNGs with `npm run images`) -->
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <nav class="buttons" aria-label="Main">
+    {products.length > 0 && (
+      <MenuButton href="/pin-trackers/" title="Free Pin Trackers" art="castle" caption="Printables for collectors" />
+    )}
+    {socials.map((s) => <MenuButton href={s.url} title={s.label} platform={s.platform} pill={s.handle} />)}
+    <MenuButton href="/about/" title="About Me" art="heart" />
+    <MenuButton href="/travel/" title="Travel & Adventures" art="plane" />
+    <MenuButton href="/contact/" title="Contact" art="mail" />
+  </nav>
 
-    <!-- Link previews: iMessage, Instagram/Facebook DMs, Slack, Discord, etc. -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={site.url} />
-    <meta property="og:site_name" content={site.title} />
-    <meta property="og:title" content={site.title} />
-    <meta property="og:description" content={site.description} />
-    <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${site.title}: socials and digital products`} />
-    <!-- X / Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={site.title} />
-    <meta name="twitter:description" content={site.description} />
-    <meta name="twitter:image" content={ogImage} />
-  </head>
-  <body>
-    <!-- Decorative twinkling stars, hidden from screen readers -->
-    <div class="sky" aria-hidden="true">
-      {
-        sparkles.map(([x, y, s, d]) => (
-          <svg viewBox="0 0 24 24" width={s} height={s} style={`left:${x}%;top:${y}%;animation-delay:${d}s`}>
-            <path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12Z" />
-          </svg>
-        ))
-      }
-    </div>
-
-    <main>
-      <Profile />
-
-      {
-        socials.length > 0 && (
-          <section aria-labelledby="follow">
-            <h2 id="follow">Follow along</h2>
-            <div class="stack">
-              {socials.map((s) => <LinkButton social={s} />)}
-            </div>
-          </section>
-        )
-      }
-
-      {
-        /* Hidden automatically while the products list in data.ts is empty */
-        products.length > 0 && (
-          <section aria-labelledby="shop">
-            <h2 id="shop">{productsHeading}</h2>
-            <div class="grid">
-              {products.map((p) => <ProductCard product={p} />)}
-            </div>
-            {productsNote && <p class="note">{productsNote}</p>}
-            {shopAllUrl && (
-              <a class="shop-all tap" href={shopAllUrl} target="_blank" rel="noopener">
-                See all <span aria-hidden="true">→</span>
-              </a>
-            )}
-          </section>
-        )
-      }
-
-    </main>
-
-    <Beach />
-  </body>
-</html>
+  <div class="divider" aria-hidden="true"><Art name="heart" size={26} /></div>
+</Page>
 
 <style>
-  .stack { display: flex; flex-direction: column; gap: 12px; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .note {
-    margin: 14px 8px 0;
+  .tagline {
+    margin: 14px auto 0;
     text-align: center;
-    font-size: 0.78rem;
-    line-height: 1.45;
-    color: var(--ink-soft);
+    font-family: var(--font-script);
+    font-size: clamp(0.9rem, 4.35vw, 1.75rem);
+    white-space: nowrap;
+    line-height: 1.3;
+    text-shadow: 0 0 8px #fff, 0 0 16px #fff;
   }
-  .shop-all {
-    display: block;
-    margin-top: 14px;
-    padding: 14px;
-    text-align: center;
-    border-radius: var(--radius);
-    background-color: var(--card);
-    color: var(--rose-text);
-    font-weight: 700;
-    text-decoration: none;
+  .buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    max-width: 480px;
+    margin: 22px auto 0;
+    padding: 0 6px;
   }
+  .divider { display: flex; align-items: center; gap: 12px; max-width: 320px; margin: 22px auto 0; color: var(--rose); }
+  .divider::before, .divider::after { content: ''; flex: 1; height: 2px; background: linear-gradient(90deg, transparent, var(--rose)); }
+  .divider::after { transform: scaleX(-1); }
 </style>

@@ -1,154 +1,164 @@
 /* ──────────────────────────────────────────────────────────────
-   Theme: "Sunset Beach"
-   Sunset sky (peach → coral → rose → lavender) fading into a
-   turquoise sea. To retheme, change the variables below.
+   Theme: "Sunset Beach", from Chelsea's own mockups.
+   To retheme, change the variables below.
    ────────────────────────────────────────────────────────────── */
 :root {
-  /* Text: all checked for ≥ 4.5:1 contrast on the white cards */
-  --ink: #3d2a3a;         /* main text: deep plum */
-  --ink-soft: #6b4f63;    /* secondary text */
-  --rose-text: #b23a62;   /* prices, accents that are TEXT */
+  --navy: #14213d;  /* titles */
+  --wine: #4a1528;  /* body text + script tagline */
+  --rose: #c9275a;  /* icons, arrows, buttons (white text passes on it) */
+  --teal: #14647c;  /* logo + outlines */
+  --card: rgba(255, 246, 243, 0.9);
 
-  /* Decorative colors (shapes only, never small text) */
-  --coral: #ff8a7a;
-  --blush: #ffb3c1;
-  --lavender: #c9b6ee;
-  --sea: #4cc1c4;
-  --sea-deep: #1f7f8a;    /* footer background (white text passes on it) */
-
-  --card: rgba(255, 255, 255, 0.78);
-  --card-press: rgba(255, 255, 255, 0.95);
-  --shadow: 0 4px 14px rgba(150, 70, 100, 0.12);
-  --radius: 22px;
-
-  --font-display: 'Fraunces Variable', Georgia, serif;
-  --font-body: 'Quicksand Variable', system-ui, sans-serif;
+  --font-serif: 'Lora Variable', Georgia, serif;
+  --font-script: 'Kaushan Script', cursive;
+  --font-body: 'Nunito Variable', system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; background: #f3b6d6; }
 
 body {
+  position: relative;
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
+  overflow-x: clip; /* flowers may hang off the edge */
   font-family: var(--font-body);
   font-weight: 500;
-  color: var(--ink);
-  /* Sunset sky. Background is set on html too so iOS overscroll matches. */
-  background: linear-gradient(180deg, #ffc49b 0%, #ffb4a8 22%, #fdb5c9 48%, #e8bde6 74%, #cfc3f2 100%);
+  color: var(--wine);
 }
-html { background: #ffc49b; }
-
-main {
-  width: 100%;
-  max-width: 480px;
-  margin: 0 auto;
-  padding: 44px 18px 8px;
-  position: relative;
-  z-index: 1;
-  flex: 1;
-}
-
-/* Visible keyboard focus everywhere (taps don't trigger it) */
-a:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 3px;
-}
-
-/* ── Twinkling sparkles in the sky (decorative) ─────────────── */
-.sky {
+/* Sunset sky, fixed behind everything */
+body::before {
+  content: '';
   position: fixed;
   inset: 0;
-  pointer-events: none;
-  overflow: hidden;
+  z-index: -2;
+  background: url('../assets/art/sky.webp') center / cover;
 }
-.sky svg {
+/* Inner pages fade to cream under the header so cards are easy to read */
+body:not(.home)::after {
+  content: '';
   position: absolute;
-  fill: #fff;
-  opacity: 0.85;
-  animation: twinkle 3.2s ease-in-out infinite;
-}
-@keyframes twinkle {
-  0%, 100% { transform: scale(1); opacity: 0.85; }
-  50% { transform: scale(0.55); opacity: 0.35; }
+  inset: 0;
+  z-index: -2; /* above the sky, below the flowers */
+  background: linear-gradient(180deg, rgba(255, 243, 240, 0.15), rgba(255, 243, 240, 0.88) 400px);
 }
 
-/* ── Profile header ─────────────────────────────────────────── */
-.profile { text-align: center; }
+/* ── Flowers and palms in the corners (decorative) ─────────── */
+.corner { position: absolute; z-index: -1; height: auto; pointer-events: none; }
+.corner.left { top: 0; left: 0; width: min(36vw, 340px); }
+.corner.palm { top: min(42vw, 290px); right: 0; width: min(15vw, 142px); }
+.corner.right { top: min(15vw, 110px); right: 0; width: min(14vw, 140px); }
+body:not(.home) .corner.left { width: min(30vw, 300px); }
 
-.avatar {
-  width: 116px;
-  height: 116px;
-  margin: 0 auto 16px;
-  border-radius: 50%;
-  padding: 4px; /* ring thickness */
-  background: conic-gradient(from 200deg, var(--coral), var(--blush), var(--lavender), var(--sea), var(--coral));
-  box-shadow: 0 10px 30px rgba(255, 138, 122, 0.45);
+/* ── Header: menu, logo, topics ────────────────────────────── */
+header { text-align: center; }
+header nav {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  padding: 8px max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
 }
-.avatar > * {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  border: 3px solid #fff;
-  object-fit: cover;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg, #fff3e8, #ffd6de);
-  font-family: var(--font-display);
-  font-size: 2.3rem;
-  color: var(--rose-text);
-}
-
-h1 {
-  font-family: var(--font-display);
-  font-weight: 650;
-  font-size: 2.15rem;
-  letter-spacing: -0.01em;
-  line-height: 1.1;
-}
-.tagline {
-  margin-top: 8px;
-  color: var(--ink-soft);
-  font-size: 1rem;
-  line-height: 1.5;
-}
-
-/* ── Section headings with a little seashell-wave divider ──── */
-h2 {
+.nav-link {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin: 32px 4px 14px;
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 600;
-  font-style: italic;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 246, 243, 0.75); /* keeps text readable over the palms */
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  cursor: pointer;
+  list-style: none;
 }
-h2::after {
-  content: '';
-  flex: 1;
-  height: 8px;
-  /* tiny repeating wave line */
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='8'%3E%3Cpath d='M0 4 Q5 0 10 4 T20 4' fill='none' stroke='%23b23a62' stroke-opacity='.45' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x center;
+.nav-link::-webkit-details-marker { display: none; }
+details { position: relative; }
+details ul {
+  position: absolute;
+  right: 0;
+  top: 50px;
+  width: 220px;
+  padding: 8px;
+  list-style: none;
+  text-align: left;
+  border: 2px solid var(--teal);
+  border-radius: 18px;
+  background: #fff8f5;
+  box-shadow: 0 8px 24px rgba(80, 20, 60, 0.25);
 }
+details li a { display: block; padding: 12px; border-radius: 11px; color: var(--navy); font-weight: 700; text-decoration: none; }
+details li a[aria-current] { background: #fbd3e2; }
 
-/* Shared press feedback (phones have no hover) */
-.tap {
-  -webkit-tap-highlight-color: transparent;
-  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+/* Soft white glow keeps the logo clear of the clouds, like the mockup */
+.brand {
+  width: min(80vw, 560px);
+  margin: 0 auto;
+  background: radial-gradient(closest-side, rgba(255, 250, 252, 0.85), rgba(255, 250, 252, 0.5) 60%, transparent);
 }
-.tap:active { transform: scale(0.97); background-color: var(--card-press); }
-@media (hover: hover) {
-  .tap:hover { transform: translateY(-2px); background-color: var(--card-press); }
+.home .brand { padding-top: 18px; }
+body:not(.home) .brand { width: min(60vw, 400px); }
+.brand h1 { line-height: 0; }
+.logo { width: 100%; height: auto; }
+.topics {
+  margin-top: 4px;
+  font-size: clamp(0.56rem, 2.35vw, 0.95rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
+body:not(.home) .topics { font-size: clamp(0.5rem, 1.9vw, 0.72rem); letter-spacing: 0.06em; }
 
-/* ── Reduced motion: no twinkling, swimming or lifting ─────── */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-  }
+main { position: relative; width: 100%; margin: 0 auto; padding: 0 16px; flex: 1; }
+
+/* Script page titles on the inner pages */
+.page-title {
+  margin-top: 16px;
+  text-align: center;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 9.6vw, 4rem);
+  line-height: 1.1;
+  color: var(--teal);
+  text-shadow: 0 0 10px #fff, 0 0 22px #fff;
 }
+/* Cream card for text pages (About, Travel, Contact) */
+.panel {
+  max-width: 520px;
+  margin: 20px auto 0;
+  padding: 24px 22px;
+  border: 2px solid var(--teal);
+  border-radius: 28px;
+  background: var(--card);
+  font-size: 1.08rem;
+  line-height: 1.6;
+  text-align: center;
+}
+.panel p + p { margin-top: 12px; }
+.stack { display: flex; flex-direction: column; gap: 14px; max-width: 480px; margin: 20px auto 0; }
+
+/* ── Footer: sunset over the sea, melting up into the sky ──── */
+footer { margin-top: 12px; }
+.sea {
+  display: block;
+  width: 100%;
+  height: max(215px, 34vw);
+  object-fit: cover;
+  object-position: 62% 100%; /* castle and flower both stay in view on phones */
+  -webkit-mask-image: linear-gradient(transparent, #000 18%);
+  mask-image: linear-gradient(transparent, #000 18%);
+}
+footer p { padding: 12px 12px calc(14px + env(safe-area-inset-bottom)); background: #1d5570; color: #fff; text-align: center; font-size: 0.84rem; }
+
+/* ── Interaction ───────────────────────────────────────────── */
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+.tap { -webkit-tap-highlight-color: transparent; transition: transform 0.15s ease; }
+.tap:active { transform: scale(0.97); }
+@media (hover: hover) { .tap:hover { transform: translateY(-2px); } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

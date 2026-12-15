@@ -1,0 +1,35 @@
+---
+// Small drawn icons (castle, plane, ship, ...). All original artwork and all
+// decorative: the text next to them carries the meaning.
+interface Props { name: string; size?: number }
+const { name, size = 24 } = Astro.props;
+
+// "fill" icons are solid shapes, "line" icons are outlines. All on a 48×48 grid.
+const fill: Record<string, string> = {
+  castle:
+    'M8 46V32h32v14H28v-6a4 4 0 0 0-8 0v6ZM19 33V18h10v15ZM17 18.500 24 5l7 13.500ZM23.300 6V1l5 1.800-3.600 1.700V6ZM11 33v-8h6v8ZM9.500 25.500 14 16l4.500 9.500ZM31 33v-8h6v8ZM29.500 25.500 34 16l4.500 9.500ZM3 46V34h6v12ZM1.500 34.500 6 26l4.500 8.500ZM39 46V34h6v12ZM37.500 34.500 42 26l4.500 8.500Z',
+  ship: 'M3 29h42l-5 11H10ZM10 27v-6h27l4 6ZM15 19v-5h17l3 5ZM18 12V5h5v7ZM26 12V5h5v7ZM4 43q5-3 10 0t10 0 10 0 10 0v2.500q-5 3-10 0t-10 0-10 0-10 0Z',
+  star: 'M24 3c2 13 8 19 21 21-13 2-19 8-21 21-2-13-8-19-21-21 13-2 19-8 21-21Z',
+};
+const line: Record<string, string> = {
+  planet: 'M24 12a12 12 0 1 0 0 24 12 12 0 0 0 0-24ZM13.500 18.500C6 23 2 28 3.500 31c2 4 13 2 25-4.500S47 12 44.500 9c-1.500-2-6-1.500-11.500.800',
+  snowflake: 'M24 4v40M6.700 14l34.600 20M41.300 14 6.700 34M18 7l6 6 6-6M18 41l6-6 6 6M6 22l8.500-2.500L12 11M42 26l-8.500 2.500L36 37M42 22l-8.500-2.500L36 11M6 26l8.500 2.500L12 37',
+  gift: 'M8 22h32v21H8ZM5 13h38v9H5ZM24 13v30M24 13c-4-9-14-11-14-5 0 4 8 5 14 5ZM24 13c4-9 14-11 14-5 0 4-8 5-14 5Z',
+  heart: 'M24 41C10 31 5 25 5 17.500 5 11 10 7 15 7c4 0 7 2 9 6 2-4 5-6 9-6 5 0 10 4 10 10.500C43 25 38 31 24 41Z',
+  plane: 'M5 29l5-1 5 4 8-4L10 16l5-2 18 9 7-3.500c3-1.500 6-1 6 .500s-1.500 3-4 4.200L30 30 20 44l-4 1 4-11-7 3Z',
+  mail: 'M5 10h38v28H5ZM5 11l19 16 19-16M5 37l13-15M43 37 30 22',
+  mailbox: 'M14 11h20a9 9 0 0 1 9 9v15H5V20a9 9 0 0 1 9-9ZM14 11a9 9 0 0 1 9 9v15M11 22h6M27 35v10M31 18h6v6',
+  file: 'M11 4h18l9 9v31H11ZM29 4v9h9M17 21h14M17 28h14M17 35h14',
+  home: 'M4 24 24 6l20 18M10 20v22h10V30h8v12h10V20',
+};
+---
+
+<svg viewBox="0 0 48 48" width={size} height={size} aria-hidden="true" focusable="false">
+  {
+    fill[name] ? (
+      <path d={fill[name]} fill="currentColor" />
+    ) : (
+      <path d={line[name]} fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    )
+  }
+</svg>

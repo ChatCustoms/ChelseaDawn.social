@@ -3,8 +3,7 @@
  *  THIS IS THE ONLY FILE YOU NEED TO EDIT TO UPDATE THE SITE.
  * ─────────────────────────────────────────────────────────────
  *  • Add a social:  copy a line in `socials` and change it.
- *  • Add a product: copy a block in `products`, change it, and drop
- *    its image into src/assets/products/ (just the filename goes here).
+ *  • Add a pin tracker: see the steps above the `products` list.
  *  • Anything marked TODO is a placeholder waiting for real info.
  *
  *  Order in these lists = order on the page.
@@ -16,35 +15,46 @@ import type { Platform } from './lib/icons';
 export const site = {
   url: 'https://chelseadawn.social',
   title: 'Chelsea Dawn',
-  description: "All of Chelsea Dawn's socials and digital products in one place.", // TODO: final wording
+  description: 'Free printable pin trackers, TikTok, Facebook and more from Chelsea Dawn.',
 };
 
-// ── Profile header ──────────────────────────────────────────
+// ── Home page header + About Me page ────────────────────────
 export const profile = {
   name: 'Chelsea Dawn',
-  // TODO: her real bio. Keep it to one or two short lines.
-  tagline: 'Sunsets, sea turtles & a little everyday magic ✨',
-  // Put her photo in src/assets/profile/ and set the filename here.
-  // Leave as '' to show her initials instead.
+  topics: ['Disney', 'Pin Trackers', 'Travel', 'Family Life'], // small line under the logo
+  tagline: 'Sunsets, sea turtles & a little everyday magic',
   photo: 'chelsea.jpg', // file in src/assets/profile/ (square, 400×400 or larger)
   photoAlt: 'Chelsea Dawn with long dark hair and a cream knit scarf',
-  initials: 'CD',
+  // About Me page. Each line in quotes is one paragraph.
+  // TODO: swap in her own words whenever she's ready.
+  about: [
+    "Hi, I'm Chelsea! I love sea turtles, the beach, sunsets and all things Disney.",
+    'I make free printable pin trackers for fellow collectors, and I share them all right here.',
+  ],
+};
+
+// ── Travel & Adventures page ────────────────────────────────
+export const travel = {
+  intro: 'Travel stories and tips are on the way! Until then, come along with me on TikTok and Facebook.',
+  // Each entry becomes a card. `url` is optional (a TikTok video, for example):
+  //   { title: 'Our beach weekend', text: 'A few favorite moments.', url: 'https://www.tiktok.com/...' },
+  posts: [] as { title: string; text: string; url?: string }[],
 };
 
 // ── Socials ─────────────────────────────────────────────────
 // `platform` picks the icon: instagram | tiktok | youtube | pinterest |
 //   facebook | threads | x | website | email
-// Each one becomes a big button under "Follow along".
+// Each one becomes a big button on the home page.
 export type Social = {
   platform: Platform;
-  label: string; // shown on the big button, e.g. "Instagram"
-  handle: string; // small text under the label, e.g. "@chelseadawn"
+  label: string; // shown on the big button, e.g. "Follow on Instagram"
+  handle: string; // small pink text under the label, e.g. "@chelseadawn"
   url: string;
 };
 
 export const socials: Social[] = [
-  { platform: 'tiktok', label: 'TikTok', handle: '@chelsea_dawn_89', url: 'https://www.tiktok.com/@chelsea_dawn_89' },
-  { platform: 'facebook', label: 'Facebook', handle: 'Chelsea Dawn', url: 'https://www.facebook.com/profile.php?id=61593478574372' },
+  { platform: 'tiktok', label: 'Follow on TikTok', handle: '@chelsea_dawn_89', url: 'https://www.tiktok.com/@chelsea_dawn_89' },
+  { platform: 'facebook', label: 'Join on Facebook', handle: 'Disney Pin Collectors & More', url: 'https://www.facebook.com/profile.php?id=61593478574372' },
 
   // Not on the page yet. Fill in and remove the `//` to turn one on.
   // { platform: 'instagram', label: 'Instagram', handle: '@TODO', url: 'https://instagram.com/TODO' },
@@ -52,73 +62,71 @@ export const socials: Social[] = [
   // { platform: 'pinterest', label: 'Pinterest', handle: '@TODO', url: 'https://pinterest.com/TODO' },
 ];
 
-// ── Free downloads (digital products) ───────────────────────
-// The whole section is HIDDEN while this list is empty.
-//
-// To add a free PDF:
-//   1. Put the PDF in   public/downloads/   (e.g. public/downloads/beach-planner.pdf)
-//   2. Put a square cover image in   src/assets/products/   (optional)
-//   3. Add an entry below, e.g.
-//      { name: 'Beach Day Planner', price: 'Free', url: '/downloads/beach-planner.pdf',
-//        store: 'download', image: 'beach-planner.jpg', badge: 'new' },
-//
-// `store: 'download'` makes the tile download the file and show "PDF".
-// For something sold elsewhere, use the full store URL and 'etsy', 'stan', etc.
-export const productsHeading = 'Free pin trackers';
-// Small print under the grid ('' to hide). Matches the note on her PDFs.
+// ── Pin trackers ────────────────────────────────────────────
+// The filter buttons. Each one is also its own page you can share,
+// e.g. chelseadawn.social/pin-trackers/star-wars
+export const categories = [
+  { id: 'parks', label: 'Disney Parks', icon: 'castle' },
+  { id: 'cruise', label: 'Cruise Line', icon: 'ship' },
+  { id: 'star-wars', label: 'Star Wars', icon: 'planet' },
+  { id: 'holiday', label: 'Holiday', icon: 'snowflake' },
+  { id: 'mystery', label: 'Mystery Sets', icon: 'gift' },
+] as const;
+export type Category = (typeof categories)[number]['id'];
+
+export const trackersIntro = 'Printable pin collection trackers for fellow collectors.';
+// Small print under the trackers. Matches the note on her PDFs.
 export const productsNote =
   'Unofficial fan-made pin collection trackers, free for personal use. Not affiliated with or endorsed by Disney or Lucasfilm.';
 
 export type Product = {
-  name: string;
-  price: string; // free text: "Free", "$12", "$9–$15"
-  url: string; // '/downloads/file.pdf' for her own PDFs, or a full store URL
-  store: 'download' | 'etsy' | 'stan' | 'gumroad' | 'shopify' | 'other';
-  image?: string; // filename in src/assets/products/; leave out for a seashell placeholder
-  imageAlt?: string; // describe the image; defaults to the product name
+  name: string; // bold line on the card
+  subtitle: string; // smaller line under it
+  categories: Category[]; // which filters show it; [] = only under "All Trackers"
+  file: string; // PDF in public/downloads/
+  image: string; // cover in src/assets/products/ (the top of it shows on the card)
   badge?: 'new' | 'featured';
 };
 
-// Shortcut so each entry below stays on a few lines.
-const pdf = (slug: string, name: string, extra: Partial<Product> = {}): Product => ({
+// To add a tracker:
+//   1. Put the PDF in      public/downloads/<slug>-pin-tracker.pdf
+//   2. Put its cover in    src/assets/products/<slug>-pin-tracker.jpg  (a picture of page 1)
+//   3. Add a line below:   pdf('slug', 'Name', 'Second line', ['parks', 'mystery']),
+//      For a badge, end it with:  ['parks'], 'new'),
+const pdf = (slug: string, name: string, subtitle: string, categories: Category[], badge?: Product['badge']): Product => ({
   name,
-  price: 'Free',
-  url: `/downloads/${slug}.pdf`,
-  store: 'download',
-  image: `${slug}.jpg`,
-  imageAlt: `Preview of the ${name}`,
-  ...extra,
+  subtitle,
+  categories,
+  badge,
+  file: `${slug}-pin-tracker.pdf`,
+  image: `${slug}-pin-tracker.jpg`,
 });
 
-// Each line = one tile. File: public/downloads/<slug>.pdf, cover: src/assets/products/<slug>.jpg
-// Add a badge like this: pdf('slug', 'Name', { badge: 'new' })
+// Order here = order on the page.
 export const products: Product[] = [
-  pdf('disney-2027-pin-tracker', 'Disney 2027 Mystery Pin Tracker', { badge: 'new' }),
-  pdf('resort-christmas-pin-tracker', 'Resort Christmas Pin Tracker'),
-  pdf('winter-gnomes-pin-tracker', 'Winter Gnomes Pin Tracker'),
-  pdf('wdw-55th-anniversary-pin-tracker', 'Walt Disney World 55th Anniversary Pin Tracker', { badge: 'new' }),
-  pdf('star-wars-droid-pin-tracker', 'Star Wars Droid Mystery Pin Tracker', { badge: 'new' }),
-  pdf('star-wars-light-vs-dark-pin-tracker', 'Star Wars Light vs Dark Side Pin Tracker', { badge: 'new' }),
-  pdf('galaxys-edge-resistance-pin-tracker', "Galaxy's Edge Join the Resistance Pin Tracker", { badge: 'new' }),
-  pdf('cosmic-rewind-pin-tracker', 'Guardians of the Galaxy Cosmic Rewind Pin Tracker', { badge: 'new' }),
-  pdf('zootopia-better-zoogether-pin-tracker', 'Zootopia Better Zoogether Pin Tracker'),
-  pdf('toy-story-5-pin-tracker', 'Toy Story 5 Mystery Pin Tracker'),
-  pdf('als-toy-barn-easter-pin-tracker', "Al's Toy Barn Easter Pin Tracker"),
-  pdf('cruise-life-2026-pin-tracker', 'Cruise Life 2026 Mystery Pin Tracker'),
-  pdf('cruise-porthole-pin-tracker', 'Cruise Porthole Pin Tracker'),
-  pdf('cruise-towels-pin-tracker', 'Cruise Towels Pin Tracker'),
-  pdf('skyliner-pin-tracker', 'Skyliner Pin Tracker'),
-  pdf('zootopia-police-pin-tracker', 'Zootopia Police Station Pin Tracker'),
-  pdf('may-the-4th-2026-pin-tracker', 'May the 4th 2026 Pin Tracker'),
+  pdf('disney-2027', 'Disney 2027', 'Mystery Pin Collection', ['mystery'], 'new'),
+  pdf('resort-christmas', 'Resort Christmas', 'Pin Collection', ['parks', 'holiday']),
+  pdf('winter-gnomes', 'Winter Gnomes', 'Pin Collection', ['holiday']),
+  pdf('wdw-55th-anniversary', 'WDW 55th Anniversary', 'Pin Collection', ['parks'], 'new'),
+  pdf('star-wars-droid', 'Star Wars Droid', 'Mystery Pin Collection', ['star-wars', 'mystery'], 'new'),
+  pdf('star-wars-light-vs-dark', 'Light Side vs Dark Side', 'Star Wars Mystery Pins', ['star-wars', 'mystery'], 'new'),
+  pdf('galaxys-edge-resistance', "Galaxy's Edge", 'Join the Resistance', ['parks', 'star-wars', 'mystery'], 'new'),
+  pdf('cosmic-rewind', 'Cosmic Rewind', 'Guardians Mystery Pins', ['parks', 'mystery'], 'new'),
+  pdf('zootopia-better-zoogether', 'Better Zoogether', 'Zootopia Pin Collection', ['parks']),
+  pdf('toy-story-5', 'Toy Story 5', 'Mystery Pin Collection', ['mystery']),
+  pdf('als-toy-barn-easter', "Al's Toy Barn", 'Shanghai Easter Pins', ['parks', 'holiday']),
+  pdf('cruise-life-2026', 'Cruise Life 2026', 'Mystery Pin Collection', ['cruise', 'mystery']),
+  pdf('cruise-porthole', 'Cruise Portholes', 'Pin Collection', ['cruise']),
+  pdf('cruise-towels', 'Cruise Towels', 'Pin Collection', ['cruise']),
+  pdf('skyliner', 'Skyliner', 'Pin Collection', ['parks']),
+  pdf('zootopia-police', 'Zootopia Police', 'Pin Collection', []),
+  pdf('may-the-4th-2026', 'May the 4th 2026', 'Star Wars Day Pins', ['star-wars']),
 ];
 
-// ── Contact (shown right under her name at the top) ─────────
+// ── Contact page ────────────────────────────────────────────
 // Set email to '' or mailingAddress to [] to hide either one.
 export const contact = {
   email: 'chelsea.d.chatham@gmail.com',
-  // Shown on one line, joined with commas.
+  // Each part goes on its own line.
   mailingAddress: ['P.O. Box 243', 'Plymouth, FL 32768'],
 };
-
-// Optional "See all products" link under the grid ('' to hide).
-export const shopAllUrl = ''; // TODO: her storefront URL

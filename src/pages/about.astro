@@ -1,0 +1,30 @@
+---
+// About Me: photo + a few paragraphs from src/data.ts.
+import { Image } from 'astro:assets';
+import Page from '../layouts/Page.astro';
+import { profile } from '../data';
+import { findImage } from '../lib/images';
+
+const photo = findImage('profile', profile.photo);
+---
+
+<Page title="About Me" description="Meet Chelsea Dawn.">
+  <h1 class="page-title">About Me</h1>
+  <div class="panel">
+    {photo && <Image class="photo" src={photo} alt={profile.photoAlt} width={360} height={360} loading="eager" />}
+    {profile.about.map((text) => <p>{text}</p>)}
+  </div>
+</Page>
+
+<style>
+  .photo {
+    display: block;
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 18px;
+    border: 4px solid #fff;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 3px var(--rose);
+  }
+</style>

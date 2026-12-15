@@ -1,0 +1,109 @@
+---
+// Shared frame for every page: <head>, sky background, flowers, logo, menu, footer.
+import '@fontsource-variable/lora';
+import '@fontsource-variable/nunito';
+import '@fontsource/kaushan-script';
+import '../styles/global.css';
+
+import { Image } from 'astro:assets';
+import Art from '../components/Art.astro';
+import { site, profile, products } from '../data';
+import logo from '../assets/art/logo.svg?url';
+import cornerLeft from '../assets/art/corner-left.webp';
+import cornerRight from '../assets/art/corner-right.webp';
+import palmRight from '../assets/art/palm-right.webp';
+import sunsetSea from '../assets/art/sunset-sea.webp';
+
+interface Props {
+  title?: string; // page name; leave out on the home page
+  description?: string;
+}
+const { title, description = site.description } = Astro.props;
+const isHome = !title;
+const fullTitle = title ? `${title} | ${site.title}` : site.title;
+
+// Link previews need full URLs, not relative paths.
+const url = new URL(Astro.url.pathname, site.url).href;
+const ogImage = new URL('/og-image.png', site.url).href;
+const year = new Date().getFullYear(); // set at build time
+
+const menu = [
+  ['/', 'Home'],
+  ...(products.length ? [['/pin-trackers/', 'Free Pin Trackers']] : []),
+  ['/about/', 'About Me'],
+  ['/travel/', 'Travel & Adventures'],
+  ['/contact/', 'Contact'],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta name="theme-color" content="#f3b6d6" />
+
+    <!-- Icons (regenerate PNGs with `npm run images`) -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Link previews: iMessage, Instagram/Facebook DMs, X, Discord, etc. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:site_name" content={site.title} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ChelseaDawn.social logo over a sunset beach with hibiscus flowers" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+  </head>
+  <body class:list={{ home: isHome }}>
+    <Image class="corner left" src={cornerLeft} alt="" loading="eager" />
+    {isHome ? (
+      <Image class="corner palm" src={palmRight} alt="" loading="eager" />
+    ) : (
+      <Image class="corner right" src={cornerRight} alt="" loading="eager" />
+    )}
+
+    <header>
+      {!isHome && (
+        <nav aria-label="Main">
+          <a class="nav-link" href="/"><span aria-hidden="true">‹</span> Back to Home</a>
+          {/* <details> opens and closes without any JavaScript */}
+          <details>
+            <summary class="nav-link"><Art name="home" size={18} /> Menu <span aria-hidden="true">☰</span></summary>
+            <ul>
+              {menu.map(([href, label]) => (
+                <li><a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a></li>
+              ))}
+            </ul>
+          </details>
+        </nav>
+      )}
+      <div class="brand">
+        {isHome ? (
+          <h1><img class="logo" src={logo} alt="ChelseaDawn.social" width="745" height="236" /></h1>
+        ) : (
+          <a href="/"><img class="logo" src={logo} alt="ChelseaDawn.social home" width="745" height="236" /></a>
+        )}
+        <p class="topics">{profile.topics.join(' • ')}</p>
+      </div>
+    </header>
+
+    <main><slot /></main>
+
+    <footer>
+      <Image class="sea" src={sunsetSea} alt="" />
+      <p>© {year} Chelsea Dawn · chelseadawn.social</p>
+    </footer>
+  </body>
+</html>

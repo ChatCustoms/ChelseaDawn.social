@@ -1,0 +1,27 @@
+---
+// Travel & Adventures: intro, a card per post, then her social buttons.
+import Page from '../layouts/Page.astro';
+import MenuButton from '../components/MenuButton.astro';
+import { socials, travel } from '../data';
+---
+
+<Page title="Travel & Adventures" description="Travel and adventures with Chelsea Dawn.">
+  <h1 class="page-title">Travel & Adventures</h1>
+  <div class="panel"><p>{travel.intro}</p></div>
+  {travel.posts.map((post) => (
+    <article class="panel">
+      <h2>{post.title}</h2>
+      <p>{post.text}</p>
+      {post.url && <p><a href={post.url} target="_blank" rel="noopener">See more<span class="sr-only"> about {post.title}</span></a></p>}
+    </article>
+  ))}
+  <div class="stack">
+    {socials.map((s) => <MenuButton href={s.url} title={s.label} platform={s.platform} pill={s.handle} />)}
+  </div>
+</Page>
+
+<style>
+  h2 { font-family: var(--font-serif); color: var(--navy); font-size: 1.3rem; }
+  article a { color: var(--rose); font-weight: 700; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+</style>
