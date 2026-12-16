@@ -106,6 +106,7 @@ const pdf = (slug: string, name: string, subtitle: string, categories: Category[
 export const products: Product[] = [
   pdf('disney-2027', 'Disney 2027', 'Mystery Pin Collection', ['mystery'], 'new'),
   pdf('wondrous-winter-2026', 'Wondrous Winter 2026', 'Mystery Pin Collection', ['holiday', 'mystery'], 'new'),
+  pdf('winter-dreams-2026', 'Winter Dreams 2026', 'Mystery Pin Collection', ['holiday', 'mystery'], 'new'),
   pdf('resort-christmas', 'Resort Christmas', 'Pin Collection', ['parks', 'holiday']),
   pdf('winter-gnomes', 'Winter Gnomes', 'Pin Collection', ['holiday']),
   pdf('wdw-55th-anniversary', 'WDW 55th Anniversary', 'Pin Collection', ['parks'], 'new'),
