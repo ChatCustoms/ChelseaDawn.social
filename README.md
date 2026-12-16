@@ -18,7 +18,7 @@ Edit **`src/data.ts`**. It holds all the words, links and trackers.
   first page in `src/assets/products/`, then add one line to `products`. The
   steps are written right above the list. Keep each PDF under 25 MB.
 - **Change which filters show a tracker:** edit the list in square brackets on
-  its line, e.g. `['parks', 'mystery']`.
+  its line, e.g. `['parks', 'holiday']`.
 - **Add a filter:** add a line to `categories`. Icons are in `src/components/Art.astro`.
 - **About Me text / Travel posts:** edit `profile.about` and `travel.posts`.
 - **Add a social:** copy a line in `socials`.

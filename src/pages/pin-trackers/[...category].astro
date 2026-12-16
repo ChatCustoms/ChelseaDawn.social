@@ -6,7 +6,7 @@
 import Page from '../../layouts/Page.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import Art from '../../components/Art.astro';
-import { categories, products, productsNote, trackersIntro } from '../../data';
+import { categories, mysteryNote, products, productsNote, trackersIntro } from '../../data';
 
 export function getStaticPaths() {
   return [undefined, ...categories.map((c) => c.id)].map((category) => ({ params: { category } }));
@@ -24,7 +24,7 @@ const filters = [
 const title = current ? `${current.label} Pin Trackers` : 'Free Pin Trackers';
 ---
 
-<Page title={title} description={`Free printable ${current ? `${current.label} ` : ''}pin trackers for collectors, made by Chelsea Dawn.`}>
+<Page title={title} description={`Free printable ${current ? `${current.label} ` : ''}pin trackers for collectors, shared by Chelsea Dawn.`}>
   <h1 class="page-title">{title}</h1>
   <p class="intro">{trackersIntro}<span aria-hidden="true"> ✨</span></p>
 
@@ -43,6 +43,7 @@ const title = current ? `${current.label} Pin Trackers` : 'Free Pin Trackers';
 
   <p class="more">More Trackers Added Often!</p>
   <p class="note">{productsNote}</p>
+  {shown.some((p) => p.categories.includes('mystery')) && <p class="note">{mysteryNote}</p>}
 </Page>
 
 <style>
