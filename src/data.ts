@@ -114,6 +114,7 @@ export const products: Product[] = [
   pdf('plutos-christmas-tree-2025', "Pluto's Christmas Tree", '2025 Pin Collection', ['holiday'], 'new'),
   pdf('wishables-shimmer-2026', 'Wishables Shimmer', '2026 Pin Collection', [], 'new'),
   pdf('attraction-alphabet', 'Attraction Alphabet', 'A–Z Disney Parks Pins', ['parks'], 'new'),
+  pdf('animated-cuties', 'Animated Cuties', 'Series 1 & 2 Pin Collection', [], 'new'),
   pdf('resort-christmas', 'Resort Christmas', 'Pin Collection', ['parks', 'holiday']),
   pdf('winter-gnomes', 'Winter Gnomes', 'Pin Collection', ['holiday']),
   pdf('wdw-55th-anniversary', 'WDW 55th Anniversary', 'Pin Collection', ['parks'], 'new'),
