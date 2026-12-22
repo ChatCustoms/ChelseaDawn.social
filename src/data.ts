@@ -122,6 +122,7 @@ export const products: Product[] = [
   pdf('ducks-of-disney-series-1', 'Ducks of Disney', 'Series 1 Mystery Pins', [], 'new'),
   pdf('disney-blooms-2026', 'Disney Blooms', '2026 Mystery Pin Collection', [], 'new'),
   pdf('character-trash-bins', 'Character Trash Bins', '2025 Mystery Pouch Pins', ['parks'], 'new'),
+  pdf('towel-animal-treasures-2026', 'Towel Animal Treasures', 'Cruise Line Mystery Pins', ['cruise'], 'new'),
   pdf('resort-christmas', 'Resort Christmas', 'Pin Collection', ['parks', 'holiday']),
   pdf('winter-gnomes', 'Winter Gnomes', 'Pin Collection', ['holiday']),
   pdf('wdw-55th-anniversary', 'WDW 55th Anniversary', 'Pin Collection', ['parks'], 'new'),
