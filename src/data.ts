@@ -111,7 +111,7 @@ export const products: Product[] = [
   pdf('disney-2027', 'Disney 2027', 'Mystery Pin Collection', []),
   pdf('halloween-pets-2026', 'Halloween Pets 2026', 'Mystery Pin Collection', ['holiday'], 'new'),
   pdf('trick-or-chipmunk-2026', 'Trick or Chipmunk', 'Halloween Mystery Pins', ['holiday'], 'new'),
-  pdf('brush-of-magic-series-2', 'Brush of Magic', 'Series 2 • 2026', [], 'new'),
+  pdf('brush-of-magic-series-4', 'Brush of Magic', 'Series 4 • 2026', [], 'new'),
   pdf('brush-of-magic-series-1', 'Brush of Magic', 'Series 1 • 2026', [], 'new'),
   pdf('mini-mix-its-series-2', 'Mini Mix-Its', 'Series 2 Mystery Pins', [], 'new'),
   pdf('mini-mix-its-series-1', 'Mini Mix-Its', 'Series 1 Mystery Pins', [], 'new'),
