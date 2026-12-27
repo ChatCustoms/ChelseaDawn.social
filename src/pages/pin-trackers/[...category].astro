@@ -11,14 +11,17 @@ import { categories, mysteryNote, products, productsNote, trackersIntro } from '
 export function getStaticPaths() {
   return [undefined, ...categories.map((c) => c.id)].map((category) => ({ params: { category } }));
 }
+type Product = (typeof products)[number];
+// 'Newly Added' fills itself from the New badges; the rest come from each tracker's list.
+const inCategory = (p: Product, id: string) => (id === 'new' ? p.badge === 'new' : (p.categories as string[]).includes(id));
 const current = categories.find((c) => c.id === Astro.params.category);
-const shown = current ? products.filter((p) => p.categories.includes(current.id)) : products;
+const shown = current ? products.filter((p) => inCategory(p, current.id)) : products;
 
 const filters = [
   { label: 'All Trackers', icon: 'star', href: '/pin-trackers/', active: !current },
   // a filter with nothing in it is left out
   ...categories
-    .filter((c) => products.some((p) => p.categories.includes(c.id)))
+    .filter((c) => products.some((p) => inCategory(p, c.id)))
     .map((c) => ({ label: c.label, icon: c.icon, href: `/pin-trackers/${c.id}/`, active: c === current })),
 ];
 const title = current ? `${current.label} Pin Trackers` : 'Free Pin Trackers';
@@ -42,15 +45,18 @@ const title = current ? `${current.label} Pin Trackers` : 'Free Pin Trackers';
   </ul>
 
   <p class="more">More Trackers Added Often!</p>
+  <a class="suggest tap" href="/suggest/">
+    <Art name="lightbulb" size={22} /> Don't see a set? Suggest a tracker
+  </a>
   <p class="note">{productsNote}</p>
-  {shown.some((p) => p.categories.includes('mystery')) && <p class="note">{mysteryNote}</p>}
+  {shown.some((p) => inCategory(p, 'hidden-disney')) && <p class="note">{mysteryNote}</p>}
 </Page>
 
 <style>
   .intro { max-width: 24em; margin: 6px auto 0; text-wrap: balance; text-align: center; font-size: 1.08rem; line-height: 1.35; font-weight: 600; }
   .filters {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1fr 1fr;
     gap: 8px;
     max-width: 1000px;
     margin: 20px auto 0;
@@ -59,18 +65,19 @@ const title = current ? `${current.label} Pin Trackers` : 'Free Pin Trackers';
   .filters a {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 5px;
+    justify-content: flex-start;
+    gap: 7px;
     min-height: 46px;
-    padding: 4px 6px;
+    padding: 5px 12px;
     border: 1.5px solid var(--rose);
     border-radius: 999px;
     background: #fff8f5;
     color: var(--navy);
     font-family: var(--font-serif);
     font-weight: 650;
-    font-size: 0.8rem;
-    line-height: 1.1;
+    font-size: 0.82rem;
+    line-height: 1.12;
+    text-align: left;
     text-decoration: none;
   }
   .filters :global(svg) { flex: none; color: var(--rose); }
@@ -88,10 +95,29 @@ const title = current ? `${current.label} Pin Trackers` : 'Free Pin Trackers';
     font-size: clamp(1.5rem, 6.5vw, 2.3rem);
     text-align: center;
   }
+  .suggest {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 14px auto 0;
+    padding: 12px 22px;
+    border: 1.5px solid var(--rose);
+    border-radius: 999px;
+    background: #fff8f5;
+    color: var(--navy);
+    font-family: var(--font-serif);
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(201, 39, 90, 0.15);
+  }
+  .suggest :global(svg) { flex: none; color: var(--rose); }
   .note { max-width: 560px; margin: 12px auto 0; text-align: center; font-size: 0.82rem; line-height: 1.45; }
 
   @media (min-width: 700px) {
-    .filters { grid-template-columns: repeat(6, 1fr); }
+    .filters { grid-template-columns: repeat(4, 1fr); }
     .filters a { font-size: 0.92rem; }
     .grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
   }

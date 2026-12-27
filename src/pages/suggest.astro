@@ -1,0 +1,106 @@
+---
+// Suggest a Tracker: a short form that opens the visitor's email app with the
+// suggestion filled in, addressed to contact.email. No server or sign-up needed.
+import Page from '../layouts/Page.astro';
+import Art from '../components/Art.astro';
+import { contact, socials, suggest } from '../data';
+
+const facebook = socials.find((s) => s.platform === 'facebook');
+const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(suggest.subject)}`;
+---
+
+<Page title="Suggest a Tracker" description="Suggest a pin set for Chelsea Dawn to make a free printable tracker for.">
+  <h1 class="page-title">Suggest a Tracker</h1>
+  <p class="intro">{suggest.intro}<span aria-hidden="true"> ✨</span></p>
+
+  <form class="panel" id="suggest" action={mailto} method="post" enctype="text/plain" data-to={contact.email} data-subject={suggest.subject}>
+    <Art name="lightbulb" size={40} />
+    <label>
+      <span>Pin set name <b aria-hidden="true">*</b></span>
+      <input name="Pin set" required maxlength="120" placeholder="e.g. Haunted Mansion Mystery Box" />
+    </label>
+    <label>
+      <span>Where or when is it sold?</span>
+      <input name="Where/when" maxlength="160" placeholder="e.g. Disneyland, cruise, Tokyo" />
+    </label>
+    <label>
+      <span>Link to the set <small>(optional)</small></span>
+      <input name="Link" type="url" maxlength="300" placeholder="https://" />
+    </label>
+    <label>
+      <span>Anything else? <small>(optional)</small></span>
+      <textarea name="Notes" rows="3" maxlength="1000"></textarea>
+    </label>
+    <label>
+      <span>Your name <small>(optional)</small></span>
+      <input name="From" maxlength="80" autocomplete="name" />
+    </label>
+    <button class="tap" type="submit"><Art name="mail" size={22} /> Send suggestion</button>
+    <p class="how">This opens your email app with your suggestion filled in. Just press send!</p>
+  </form>
+
+  <div class="panel other">
+    <h2>Other ways to suggest</h2>
+    <p>Email <a href={mailto}>{contact.email}</a></p>
+    {facebook && <p>or post in <a href={facebook.url}>{facebook.handle}</a> on Facebook.</p>}
+  </div>
+</Page>
+
+<script is:inline>
+  // Builds a tidy email from the form. Without JavaScript the form still
+  // opens an email through its plain mailto: action.
+  document.getElementById('suggest').addEventListener('submit', function (e) {
+    var f = e.currentTarget;
+    if (!f.reportValidity()) return;
+    e.preventDefault();
+    var lines = [];
+    for (var el of f.elements) {
+      if (el.name && el.value.trim()) lines.push(el.name + ': ' + el.value.trim());
+    }
+    var body = 'Hi Chelsea! I have a pin tracker suggestion:\n\n' + lines.join('\n') + '\n';
+    location.href = 'mailto:' + f.dataset.to + '?subject=' + encodeURIComponent(f.dataset.subject) + '&body=' + encodeURIComponent(body);
+  });
+</script>
+
+<style>
+  .intro { max-width: 24em; margin: 6px auto 0; text-wrap: balance; text-align: center; font-size: 1.08rem; line-height: 1.35; font-weight: 600; }
+  form { display: flex; flex-direction: column; gap: 14px; text-align: left; }
+  form > :global(svg) { align-self: center; color: var(--rose); }
+  label { display: flex; flex-direction: column; gap: 5px; }
+  label span { font-family: var(--font-serif); font-weight: 700; color: var(--navy); font-size: 1rem; }
+  label b { color: var(--rose); }
+  small { font-family: var(--font-body); font-weight: 600; font-size: 0.8rem; opacity: 0.75; }
+  input, textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid #e7b7c6;
+    border-radius: 14px;
+    background: #fff;
+    color: var(--navy);
+    font: inherit;
+    font-size: 16px; /* 16px keeps iPhones from zooming in */
+  }
+  input:focus, textarea:focus { outline: 3px solid var(--rose); outline-offset: 1px; border-color: transparent; }
+  textarea { resize: vertical; min-height: 84px; }
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 4px;
+    padding: 14px 20px;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #d8386b, var(--rose));
+    color: #fff;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 1.08rem;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(201, 39, 90, 0.3);
+  }
+  .how { text-align: center; font-size: 0.86rem; line-height: 1.4; }
+  .other h2 { font-family: var(--font-serif); color: var(--navy); font-size: 1.2rem; margin-bottom: 6px; }
+  .other p { font-size: 0.98rem; }
+  .other a { color: var(--rose); font-weight: 700; overflow-wrap: anywhere; }
+</style>

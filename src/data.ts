@@ -66,27 +66,35 @@ export const socials: Social[] = [
 // The filter buttons. Each one is also its own page you can share,
 // e.g. chelseadawn.social/pin-trackers/star-wars
 export const categories = [
-  { id: 'parks', label: 'Disney Parks', icon: 'castle' },
-  { id: 'cruise', label: 'Cruise Line', icon: 'ship' },
+  { id: 'characters', label: 'Disney Characters', icon: 'smile' },
+  { id: 'films', label: 'Pixar & Disney Films', icon: 'clapper' },
+  { id: 'parks', label: 'Disney Parks & Attractions', icon: 'castle' },
+  { id: 'resorts', label: 'Disney Resorts & Hotels', icon: 'hotel' },
+  { id: 'cruise', label: 'Disney Cruise Line', icon: 'ship' },
+  { id: 'holiday', label: 'Holidays & Seasonal', icon: 'snowflake' },
+  { id: 'mystery', label: 'Mystery Collections', icon: 'gift' }, // mystery boxes, pouches and gacha
+  { id: 'hidden-disney', label: 'Hidden Disney', icon: 'eye' },
   { id: 'star-wars', label: 'Star Wars', icon: 'planet' },
-  { id: 'holiday', label: 'Holiday', icon: 'snowflake' },
-  // Only put a tracker in 'mystery' when Chelsea asks for it.
-  { id: 'mystery', label: 'Mystery Sets', icon: 'gift' },
+  { id: 'international', label: 'International Disney', icon: 'globe' }, // Shanghai, Hong Kong, Tokyo, Paris
+  { id: 'events', label: 'Special Events & Anniversaries', icon: 'party' },
+  // Filled in by itself: every tracker with the 'new' badge.
+  { id: 'new', label: 'Newly Added', icon: 'sparkles' },
 ] as const;
 export type Category = (typeof categories)[number]['id'];
+type Tag = Exclude<Category, 'new'>;
 
 export const trackersIntro = 'Printable pin collection trackers for fellow collectors.';
 // Small print under the trackers. Matches the note on her PDFs.
 export const productsNote =
   'Unofficial fan-made pin collection trackers, free for personal use. Not affiliated with or endorsed by Disney or Lucasfilm.';
-// Extra line wherever the Mystery Sets sheets show, since those aren't her own work.
+// Extra line wherever the Hidden Disney sheets show, since those aren't her own work.
 export const mysteryNote =
   "One exception: the Hidden Disney mystery set sheets are Disney's own pin preview sheets, © Disney, shared here for reference.";
 
 export type Product = {
   name: string; // bold line on the card
   subtitle: string; // smaller line under it
-  categories: Category[]; // which filters show it; [] = only under "All Trackers"
+  categories: Tag[]; // which filters show it; [] = only under "All Trackers"
   file: string; // PDF in public/downloads/
   image: string; // cover in src/assets/products/ (the top of it shows on the card)
   badge?: 'new' | 'featured';
@@ -95,9 +103,9 @@ export type Product = {
 // To add a tracker:
 //   1. Put the PDF in      public/downloads/<slug>-pin-tracker.pdf
 //   2. Put its cover in    src/assets/products/<slug>-pin-tracker.jpg  (a picture of page 1)
-//   3. Add a line below:   pdf('slug', 'Name', 'Second line', ['parks', 'holiday']),
+//   3. Add a line below:   pdf('slug', 'Name', 'Second line', ['characters', 'mystery']),
 //      For a badge, end it with:  ['parks']),
-const pdf = (slug: string, name: string, subtitle: string, categories: Category[], badge?: Product['badge']): Product => ({
+const pdf = (slug: string, name: string, subtitle: string, categories: Tag[], badge?: Product['badge']): Product => ({
   name,
   subtitle,
   categories,
@@ -108,60 +116,68 @@ const pdf = (slug: string, name: string, subtitle: string, categories: Category[
 
 // Order here = order on the page.
 export const products: Product[] = [
-  pdf('disney-2027', 'Disney 2027', 'Mystery Pin Collection', []),
-  pdf('brush-of-magic-series-4', 'Brush of Magic', 'Series 4 • 2026', [], 'new'),
-  pdf('brush-of-magic-series-3', 'Brush of Magic', 'Series 3 • 2026', [], 'new'),
-  pdf('brush-of-magic-series-2', 'Brush of Magic', 'Series 2 • 2026', [], 'new'),
-  pdf('brush-of-magic-series-1', 'Brush of Magic', 'Series 1 • 2026', [], 'new'),
-  pdf('halloween-pets-2026', 'Halloween Pets 2026', 'Mystery Pin Collection', ['holiday'], 'new'),
-  pdf('trick-or-chipmunk-2026', 'Trick or Chipmunk', 'Halloween Mystery Pins', ['holiday'], 'new'),
-  pdf('mini-mix-its-series-2', 'Mini Mix-Its', 'Series 2 Mystery Pins', [], 'new'),
-  pdf('mini-mix-its-series-1', 'Mini Mix-Its', 'Series 1 Mystery Pins', [], 'new'),
-  pdf('stitch-attacks-snacks-2025', 'Stitch Attacks Snacks', '2025 Mystery Pin Collection', [], 'new'),
-  pdf('epcot-world-showcase-2026', 'World Showcase 2026', 'EPCOT Mystery Pins', ['parks']),
-  pdf('figment-world-showcase-2026', 'Figment World Showcase', 'EPCOT 2026 Mystery Set', ['parks']),
-  pdf('epcot-2025', 'EPCOT 2025', 'Mystery Pin Collection', ['parks']),
-  pdf('valentines-2026', "Valentine's Day 2026", 'Mystery Pin Collection', ['holiday']),
-  pdf('ice-cream-bar-series-2', 'Ice Cream Bar', 'Series 2 Mystery Pins', []),
-  pdf('ice-cream-bar-series-1', 'Ice Cream Bar', 'Series 1 Mystery Pins', []),
-  pdf('pixie-plush-2024', 'Pixie Plush', '2024 Mystery Pin Collection', []),
-  pdf('wondrous-winter-2026', 'Wondrous Winter 2026', 'Mystery Pin Collection', ['holiday']),
-  pdf('winter-dreams-2026', 'Winter Dreams 2026', 'Mystery Pin Collection', ['holiday']),
-  pdf('plutos-christmas-tree-2025', "Pluto's Christmas Tree", '2025 Pin Collection', ['holiday']),
-  pdf('wishables-shimmer-2026', 'Wishables Shimmer', '2026 Pin Collection', []),
+  pdf('disney-2027', 'Disney 2027', 'Mystery Pin Collection', ['characters', 'mystery']),
+  pdf('brush-of-magic-series-4', 'Brush of Magic', 'Series 4 • 2026', ['characters', 'mystery'], 'new'),
+  pdf('brush-of-magic-series-3', 'Brush of Magic', 'Series 3 • 2026', ['characters', 'mystery'], 'new'),
+  pdf('brush-of-magic-series-2', 'Brush of Magic', 'Series 2 • 2026', ['characters', 'mystery'], 'new'),
+  pdf('brush-of-magic-series-1', 'Brush of Magic', 'Series 1 • 2026', ['characters', 'mystery'], 'new'),
+  pdf('halloween-pets-2026', 'Halloween Pets 2026', 'Mystery Pin Collection', ['holiday', 'mystery'], 'new'),
+  pdf('trick-or-chipmunk-2026', 'Trick or Chipmunk', 'Halloween Mystery Pins', ['characters', 'holiday', 'mystery'], 'new'),
+  pdf('mini-mix-its-series-2', 'Mini Mix-Its', 'Series 2 Mystery Pins', ['characters', 'mystery'], 'new'),
+  pdf('mini-mix-its-series-1', 'Mini Mix-Its', 'Series 1 Mystery Pins', ['characters', 'mystery'], 'new'),
+  pdf('stitch-attacks-snacks-2025', 'Stitch Attacks Snacks', '2025 Mystery Pin Collection', ['characters', 'mystery'], 'new'),
+  pdf('epcot-world-showcase-2026', 'World Showcase 2026', 'EPCOT Mystery Pins', ['parks', 'mystery']),
+  pdf('figment-world-showcase-2026', 'Figment World Showcase', 'EPCOT 2026 Mystery Set', ['parks', 'mystery']),
+  pdf('epcot-2025', 'EPCOT 2025', 'Mystery Pin Collection', ['parks', 'mystery']),
+  pdf('valentines-2026', "Valentine's Day 2026", 'Mystery Pin Collection', ['characters', 'holiday', 'mystery']),
+  pdf('ice-cream-bar-series-2', 'Ice Cream Bar', 'Series 2 Mystery Pins', ['characters', 'mystery']),
+  pdf('ice-cream-bar-series-1', 'Ice Cream Bar', 'Series 1 Mystery Pins', ['characters', 'mystery']),
+  pdf('pixie-plush-2024', 'Pixie Plush', '2024 Mystery Pin Collection', ['characters', 'mystery']),
+  pdf('wondrous-winter-2026', 'Wondrous Winter 2026', 'Mystery Pin Collection', ['holiday', 'mystery']),
+  pdf('winter-dreams-2026', 'Winter Dreams 2026', 'Mystery Pin Collection', ['holiday', 'mystery']),
+  pdf('plutos-christmas-tree-2025', "Pluto's Christmas Tree", '2025 Pin Collection', ['characters', 'holiday']),
+  pdf('wishables-shimmer-2026', 'Wishables Shimmer', '2026 Pin Collection', ['characters']),
   pdf('attraction-alphabet', 'Attraction Alphabet', 'A–Z Disney Parks Pins', ['parks']),
-  pdf('animated-cuties', 'Animated Cuties', 'Series 1 & 2 Pin Collection', []),
-  pdf('very-merry-christmas-party-2025', 'Very Merry Christmas Party', '2025 Pin Collection', ['parks', 'holiday']),
-  pdf('merry-stitchmas-2025', 'Merry Stitchmas', '2025 Holiday Pin Collection', ['holiday']),
-  pdf('vending-machine-2026', 'Vending Machine 2026', 'Gacha Pin Collection', ['parks']),
-  pdf('ducks-of-disney-series-2', 'Ducks of Disney', 'Series 2 Mystery Pins', []),
-  pdf('ducks-of-disney-series-1', 'Ducks of Disney', 'Series 1 Mystery Pins', []),
-  pdf('disney-blooms-2026', 'Disney Blooms', '2026 Mystery Pin Collection', []),
-  pdf('character-trash-bins', 'Character Trash Bins', '2025 Mystery Pouch Pins', ['parks']),
-  pdf('towel-animal-treasures-2026', 'Towel Animal Treasures', 'Cruise Line Mystery Pins', ['cruise']),
-  pdf('very-merry-christmas-party-2026', 'Very Merry Christmas Party', '2026 Pin Collection', ['parks', 'holiday']),
-  pdf('cruise-food-favorites', 'Cruise Food Favorites', 'Cruise Line Mystery Pins', ['cruise']),
-  pdf('resort-christmas', 'Resort Christmas', 'Pin Collection', ['parks', 'holiday']),
+  pdf('animated-cuties', 'Animated Cuties', 'Series 1 & 2 Pin Collection', ['characters']),
+  pdf('very-merry-christmas-party-2025', 'Very Merry Christmas Party', '2025 Pin Collection', ['parks', 'holiday', 'events', 'mystery']),
+  pdf('merry-stitchmas-2025', 'Merry Stitchmas', '2025 Holiday Pin Collection', ['characters', 'holiday', 'mystery']),
+  pdf('vending-machine-2026', 'Vending Machine 2026', 'Gacha Pin Collection', ['parks', 'mystery']),
+  pdf('ducks-of-disney-series-2', 'Ducks of Disney', 'Series 2 Mystery Pins', ['characters', 'mystery']),
+  pdf('ducks-of-disney-series-1', 'Ducks of Disney', 'Series 1 Mystery Pins', ['characters', 'mystery']),
+  pdf('disney-blooms-2026', 'Disney Blooms', '2026 Mystery Pin Collection', ['characters', 'mystery']),
+  pdf('character-trash-bins', 'Character Trash Bins', '2025 Mystery Pouch Pins', ['parks', 'mystery']),
+  pdf('towel-animal-treasures-2026', 'Towel Animal Treasures', 'Cruise Line Mystery Pins', ['cruise', 'mystery']),
+  pdf('very-merry-christmas-party-2026', 'Very Merry Christmas Party', '2026 Pin Collection', ['parks', 'holiday', 'events', 'mystery']),
+  pdf('cruise-food-favorites', 'Cruise Food Favorites', 'Cruise Line Mystery Pins', ['cruise', 'mystery']),
+  pdf('resort-christmas', 'Resort Christmas', 'Pin Collection', ['resorts', 'holiday']),
   pdf('winter-gnomes', 'Winter Gnomes', 'Pin Collection', ['holiday']),
-  pdf('wdw-55th-anniversary', 'WDW 55th Anniversary', 'Pin Collection', ['parks']),
-  pdf('star-wars-droid', 'Star Wars Droid', 'Mystery Pin Collection', ['star-wars']),
-  pdf('star-wars-light-vs-dark', 'Light Side vs Dark Side', 'Star Wars Mystery Pins', ['star-wars']),
+  pdf('wdw-55th-anniversary', 'WDW 55th Anniversary', 'Pin Collection', ['parks', 'events']),
+  pdf('star-wars-droid', 'Star Wars Droid', 'Mystery Pin Collection', ['star-wars', 'mystery']),
+  pdf('star-wars-light-vs-dark', 'Light Side vs Dark Side', 'Star Wars Mystery Pins', ['star-wars', 'mystery']),
   pdf('galaxys-edge-resistance', "Galaxy's Edge", 'Join the Resistance', ['parks', 'star-wars']),
-  pdf('cosmic-rewind', 'Cosmic Rewind', 'Guardians Mystery Pins', ['parks']),
-  pdf('hidden-disney-2026-wave-b', 'Hidden Disney 2026', 'Wave B (Summer)', ['mystery']),
-  pdf('hidden-disney-2026-wave-a', 'Hidden Disney 2026', 'Wave A (Spring)', ['mystery']),
-  pdf('hidden-disney-2025-wave-b', 'Hidden Disney 2025', 'Wave B (Summer)', ['mystery']),
-  pdf('hidden-disney-2025-wave-a', 'Hidden Disney 2025', 'Wave A (Spring)', ['mystery']),
-  pdf('zootopia-better-zoogether', 'Better Zoogether', 'Zootopia Pin Collection', ['parks']),
-  pdf('toy-story-5', 'Toy Story 5', 'Mystery Pin Collection', []),
-  pdf('als-toy-barn-easter', "Al's Toy Barn", 'Shanghai Easter Pins', ['parks', 'holiday']),
-  pdf('cruise-life-2026', 'Cruise Life 2026', 'Mystery Pin Collection', ['cruise']),
+  pdf('cosmic-rewind', 'Cosmic Rewind', 'Guardians Mystery Pins', ['parks', 'mystery']),
+  pdf('hidden-disney-2026-wave-b', 'Hidden Disney 2026', 'Wave B (Summer)', ['hidden-disney']),
+  pdf('hidden-disney-2026-wave-a', 'Hidden Disney 2026', 'Wave A (Spring)', ['hidden-disney']),
+  pdf('hidden-disney-2025-wave-b', 'Hidden Disney 2025', 'Wave B (Summer)', ['hidden-disney']),
+  pdf('hidden-disney-2025-wave-a', 'Hidden Disney 2025', 'Wave A (Spring)', ['hidden-disney']),
+  pdf('zootopia-better-zoogether', 'Better Zoogether', 'Zootopia Pin Collection', ['films', 'parks']),
+  pdf('toy-story-5', 'Toy Story 5', 'Mystery Pin Collection', ['films', 'mystery']),
+  pdf('als-toy-barn-easter', "Al's Toy Barn", 'Shanghai Easter Pins', ['international', 'parks', 'holiday']),
+  pdf('cruise-life-2026', 'Cruise Life 2026', 'Mystery Pin Collection', ['cruise', 'mystery']),
   pdf('cruise-porthole', 'Cruise Portholes', 'Pin Collection', ['cruise']),
   pdf('cruise-towels', 'Cruise Towels', 'Pin Collection', ['cruise']),
   pdf('skyliner', 'Skyliner', 'Pin Collection', ['parks']),
-  pdf('zootopia-police', 'Zootopia Police', 'Pin Collection', []),
-  pdf('may-the-4th-2026', 'May the 4th 2026', 'Star Wars Day Pins', ['star-wars']),
+  pdf('zootopia-police', 'Zootopia Police', 'Pin Collection', ['films']),
+  pdf('may-the-4th-2026', 'May the 4th 2026', 'Star Wars Day Pins', ['star-wars', 'events']),
 ];
+
+// ── Suggest a Tracker page ──────────────────────────────────
+// Suggestions arrive as an email to contact.email (below), from the
+// visitor's own email app. Free, nothing to sign up for.
+export const suggest = {
+  intro: "Looking for a pin set that isn't here yet? Tell me about it and I'll try to make a free tracker for it!",
+  subject: 'Pin tracker suggestion',
+};
 
 // ── Contact page ────────────────────────────────────────────
 // Set email to '' or mailingAddress to [] to hide either one.
