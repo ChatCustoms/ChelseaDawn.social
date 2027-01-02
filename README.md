@@ -21,7 +21,7 @@ Edit **`src/data.ts`**. It holds all the words, links and trackers.
 - **Change which filters show a tracker:** edit the list in square brackets on
   its line, e.g. `['characters', 'mystery']`.
 - **Add a filter:** add a line to `categories`. Icons are in `src/components/Art.astro`.
-- **About Me text:** edit `profile.about`.
+- **About Me text:** edit `profile.about` (greeting, intro, sections, closing). The banner under her photo is `src/assets/art/about-banner.webp`.
 - **Add a social:** copy a line in `socials`.
 
 ## Run locally

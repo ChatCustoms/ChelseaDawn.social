@@ -25,12 +25,48 @@ export const profile = {
   tagline: 'Sunsets, sea turtles & a little everyday magic',
   photo: 'chelsea.jpg', // file in src/assets/profile/ (square, 400×400 or larger)
   photoAlt: 'Chelsea Dawn with long dark hair and a cream knit scarf',
-  // About Me page. Each line in quotes is one paragraph.
-  // TODO: swap in her own words whenever she's ready.
-  about: [
-    "Hi, I'm Chelsea! I love sea turtles, the beach, sunsets and all things Disney.",
-    'I make free printable pin trackers for fellow collectors, and I share them all right here.',
-  ],
+  // Banner under her photo on the About Me page (file in src/assets/art/).
+  banner: 'about-banner.webp',
+  bannerAlt: 'Disney Fan, Pin Collector, Traveler, Sea Turtle Lover, Sunset Chaser, Family First',
+  // About Me page. `greeting` is the big first line; each line in quotes is one
+  // paragraph; each section gets its own heading.
+  about: {
+    greeting: "Hey, I'm Chelsea! 🌴",
+    intro: [
+      'Florida living, Disney adventures, a little sunshine, and an unreasonable amount of Disney pins!',
+      "I'm a wife, mom, Marine Corps veteran, Walt Disney World Annual Passholder, and Disney pin collector. I love sea turtles, beach sunsets, Disney cruises, and finding a little magic in everyday life.",
+      "What started as a fun Disney hobby quickly turned into collecting, trading, organizing, and creating my own printable pin trackers. Apparently, collecting pins wasn't enough — I needed an entire organizational system to go with them!",
+    ],
+    sections: [
+      {
+        emoji: '📌',
+        title: 'My Pin Trading Personality',
+        text: [
+          "I'm definitely a completionist. That one missing pin in a collection will live rent-free in my head until I find it. I love the excitement of mystery pins, completing collections, discovering new releases, and connecting with fellow collectors.",
+          "And yes, I've absolutely started another collection before finishing the previous one. We don't talk about that.",
+        ],
+      },
+      {
+        emoji: '🎨',
+        title: 'Why I Create Free Pin Trackers',
+        text: [
+          'I wanted a fun, creative, and organized way to keep track of my Disney pin collections, so I started designing my own trackers.',
+          'Rather than keeping them to myself, I decided to share them with the Disney pin trading community — completely free for personal use!',
+          "Whether you're just beginning your collection or already running out of pin board space, I hope my trackers make your collecting journey a little more magical.",
+        ],
+      },
+      {
+        emoji: '🏰',
+        title: 'Beyond the Pins',
+        text: [
+          "When I'm not hunting down missing pins or designing trackers, you'll find me enjoying Disney adventures with my family, planning our next Disney cruise, exploring Florida, or sharing my adventures on TikTok.",
+          'My faith, family, creativity, and love for community are at the heart of who I am.',
+        ],
+      },
+    ],
+    closing:
+      "Thanks for being part of my little corner of the Disney universe. Happy collecting, and may your next mystery box contain the pin you've been searching for!",
+  },
 };
 
 // ── Socials ─────────────────────────────────────────────────
