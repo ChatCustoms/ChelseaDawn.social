@@ -8,7 +8,7 @@ output is plain HTML + CSS with **no JavaScript** shipped to visitors.
 |---|---|
 | `/` | Logo, tagline and the big menu buttons |
 | `/pin-trackers/` | All trackers, with filter buttons |
-| `/pin-trackers/star-wars/` (also `characters`, `films`, `parks`, `resorts`, `cruise`, `holiday`, `mystery`, `hidden-disney`, `international`, `events`, `new`) | One type only, handy for sharing. `new` fills itself from the New badges |
+| `/pin-trackers/star-wars/` (also `characters`, `films`, `parks`, `resorts`, `cruise`, `holiday`, `hidden-disney`, `international`, `events`, `new`) | One type only, handy for sharing. `new` fills itself from the New badges |
 | `/suggest/` | Suggest a Tracker form: opens the visitor's email app addressed to Chelsea |
 | `/about/`, `/travel/`, `/contact/` | Short text pages |
 
