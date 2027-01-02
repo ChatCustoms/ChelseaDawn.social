@@ -86,7 +86,7 @@ type Tag = Exclude<Category, 'new'>;
 export const trackersIntro = 'Printable pin collection trackers for fellow collectors.';
 // Small print under the trackers. Matches the note on her PDFs.
 export const productsNote =
-  'Unofficial fan-made pin collection trackers, free for personal use. Not affiliated with or endorsed by Disney or Lucasfilm.';
+  'Unofficial fan-made pin collection trackers, free for personal use. Not affiliated with or endorsed by Disney, Marvel or Lucasfilm.';
 // Extra line wherever the Hidden Disney sheets show, since those aren't her own work.
 export const mysteryNote =
   "One exception: the Hidden Disney mystery set sheets are Disney's own pin preview sheets, © Disney, shared here for reference.";
@@ -117,15 +117,23 @@ const pdf = (slug: string, name: string, subtitle: string, categories: Tag[], ba
 // Order here = order on the page.
 export const products: Product[] = [
   pdf('disney-2027', 'Disney 2027', 'Mystery Pin Collection', ['characters', 'mystery']),
-  pdf('brush-of-magic-series-4', 'Brush of Magic', 'Series 4 • 2026', ['characters', 'mystery'], 'new'),
-  pdf('brush-of-magic-series-3', 'Brush of Magic', 'Series 3 • 2026', ['characters', 'mystery'], 'new'),
-  pdf('brush-of-magic-series-2', 'Brush of Magic', 'Series 2 • 2026', ['characters', 'mystery'], 'new'),
-  pdf('brush-of-magic-series-1', 'Brush of Magic', 'Series 1 • 2026', ['characters', 'mystery'], 'new'),
-  pdf('halloween-pets-2026', 'Halloween Pets 2026', 'Mystery Pin Collection', ['holiday', 'mystery'], 'new'),
-  pdf('trick-or-chipmunk-2026', 'Trick or Chipmunk', 'Halloween Mystery Pins', ['characters', 'holiday', 'mystery'], 'new'),
-  pdf('mini-mix-its-series-2', 'Mini Mix-Its', 'Series 2 Mystery Pins', ['characters', 'mystery'], 'new'),
-  pdf('mini-mix-its-series-1', 'Mini Mix-Its', 'Series 1 Mystery Pins', ['characters', 'mystery'], 'new'),
-  pdf('stitch-attacks-snacks-2025', 'Stitch Attacks Snacks', '2025 Mystery Pin Collection', ['characters', 'mystery'], 'new'),
+  pdf('nightmare-stockings-2026', 'Nightmare Before Christmas', 'Haunted Mansion 25th Anniversary', ['films', 'parks', 'holiday', 'events', 'mystery'], 'new'),
+  pdf('nightmare-wreath-2026', 'Nightmare Before Christmas', '2026 Mystery Pin Collection', ['films', 'holiday', 'mystery'], 'new'),
+  pdf('disney-2026', 'Disney 2026', 'Mystery Pin Set', ['characters', 'mystery'], 'new'),
+  pdf('magical-day-2026', 'Most Magical Day Ever', 'WDW 2026 Mystery Pins', ['characters', 'parks', 'mystery'], 'new'),
+  pdf('shanghai-spring-easter-2026', 'Spring Easter Eggs', 'Shanghai Disney Resort 2026', ['international', 'parks', 'holiday', 'characters'], 'new'),
+  pdf('shanghai-avengers-hexagon-2026', 'Marvel Avengers Hexagon', 'Shanghai Mystery Pins 2026', ['international', 'parks', 'mystery'], 'new'),
+  pdf('star-wars-resist-2025', 'Star Wars Resist!', '2025 Mystery Pin Collection', ['star-wars', 'mystery'], 'new'),
+  pdf('star-wars-2024', 'Star Wars 2024', 'Mystery Pin Set', ['star-wars', 'mystery'], 'new'),
+  pdf('brush-of-magic-series-4', 'Brush of Magic', 'Series 4 • 2026', ['characters', 'mystery']),
+  pdf('brush-of-magic-series-3', 'Brush of Magic', 'Series 3 • 2026', ['characters', 'mystery']),
+  pdf('brush-of-magic-series-2', 'Brush of Magic', 'Series 2 • 2026', ['characters', 'mystery']),
+  pdf('brush-of-magic-series-1', 'Brush of Magic', 'Series 1 • 2026', ['characters', 'mystery']),
+  pdf('halloween-pets-2026', 'Halloween Pets 2026', 'Mystery Pin Collection', ['holiday', 'mystery']),
+  pdf('trick-or-chipmunk-2026', 'Trick or Chipmunk', 'Halloween Mystery Pins', ['characters', 'holiday', 'mystery']),
+  pdf('mini-mix-its-series-2', 'Mini Mix-Its', 'Series 2 Mystery Pins', ['characters', 'mystery']),
+  pdf('mini-mix-its-series-1', 'Mini Mix-Its', 'Series 1 Mystery Pins', ['characters', 'mystery']),
+  pdf('stitch-attacks-snacks-2025', 'Stitch Attacks Snacks', '2025 Mystery Pin Collection', ['characters', 'mystery']),
   pdf('epcot-world-showcase-2026', 'World Showcase 2026', 'EPCOT Mystery Pins', ['parks', 'mystery']),
   pdf('figment-world-showcase-2026', 'Figment World Showcase', 'EPCOT 2026 Mystery Set', ['parks', 'mystery']),
   pdf('epcot-2025', 'EPCOT 2025', 'Mystery Pin Collection', ['parks', 'mystery']),
