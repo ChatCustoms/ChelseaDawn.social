@@ -33,14 +33,6 @@ export const profile = {
   ],
 };
 
-// ── Travel & Adventures page ────────────────────────────────
-export const travel = {
-  intro: 'Travel stories and tips are on the way! Until then, come along with me on TikTok and Facebook.',
-  // Each entry becomes a card. `url` is optional (a TikTok video, for example):
-  //   { title: 'Our beach weekend', text: 'A few favorite moments.', url: 'https://www.tiktok.com/...' },
-  posts: [] as { title: string; text: string; url?: string }[],
-};
-
 // ── Socials ─────────────────────────────────────────────────
 // `platform` picks the icon: instagram | tiktok | youtube | pinterest |
 //   facebook | threads | x | website | email

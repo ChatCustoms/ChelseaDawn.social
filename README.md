@@ -10,7 +10,7 @@ output is plain HTML + CSS with **no JavaScript** shipped to visitors.
 | `/pin-trackers/` | All trackers, with filter buttons |
 | `/pin-trackers/star-wars/` (also `characters`, `films`, `parks`, `resorts`, `cruise`, `holiday`, `hidden-disney`, `international`, `events`, `new`) | One type only, handy for sharing. `new` fills itself from the New badges |
 | `/suggest/` | Suggest a Tracker form: opens the visitor's email app addressed to Chelsea |
-| `/about/`, `/travel/`, `/contact/` | Short text pages |
+| `/about/`, `/contact/` | Short text pages |
 
 ## Updating the site
 Edit **`src/data.ts`**. It holds all the words, links and trackers.
@@ -21,7 +21,7 @@ Edit **`src/data.ts`**. It holds all the words, links and trackers.
 - **Change which filters show a tracker:** edit the list in square brackets on
   its line, e.g. `['characters', 'mystery']`.
 - **Add a filter:** add a line to `categories`. Icons are in `src/components/Art.astro`.
-- **About Me text / Travel posts:** edit `profile.about` and `travel.posts`.
+- **About Me text:** edit `profile.about`.
 - **Add a social:** copy a line in `socials`.
 
 ## Run locally
