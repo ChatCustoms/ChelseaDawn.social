@@ -217,7 +217,7 @@ export const suggest = {
 // ── Contact page ────────────────────────────────────────────
 // Set email to '' or mailingAddress to [] to hide either one.
 export const contact = {
-  email: 'chelsea.d.chatham@gmail.com',
+  email: 'contact@chelseadawn.social',
   // Each part goes on its own line.
   mailingAddress: ['P.O. Box 243', 'Plymouth, FL 32768'],
 };
